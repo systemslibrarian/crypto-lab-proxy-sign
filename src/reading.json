@@ -1,0 +1,85 @@
+[
+  {
+    "label": "The signature underneath",
+    "citation": "C. P. Schnorr, “Efficient Signature Generation by Smart Cards,” Journal of Cryptology 4(3), 1991, pp. 161–174.",
+    "doi": "10.1007/BF00196725",
+    "catalogId": "CL17487",
+    "checkedUtc": "2026-12-31",
+    "note": "Plain Schnorr: The signature every scheme here is built on: commit to g^r, hash the commitment with the message, answer with r + e·x mod q. Section 2 also notes it works in any group where discrete logarithms are hard."
+  },
+  {
+    "label": "The group",
+    "citation": "M. Lepinski and S. Kent, “Additional Diffie-Hellman Groups for Use with IETF Standards,” RFC 5114, January 2008.",
+    "doi": "10.17487/RFC5114",
+    "catalogId": null,
+    "checkedUtc": "2026-12-31",
+    "note": "Plain Schnorr: The group: section 2.3 gives the 2048-bit prime p, the 256-bit prime q dividing p − 1 and a generator of order q; Appendix A.3 gives the key pairs and shared secret the unit tests reproduce."
+  },
+  {
+    "label": "Proxy signatures",
+    "citation": "Masahiro Mambo, Keisuke Usuda and Eiji Okamoto, “Proxy Signatures for Delegating Signing Operation,” ACM CCS 1996, pp. 48–57.",
+    "doi": "10.1145/238168.238185",
+    "catalogId": "CL10407",
+    "checkedUtc": "2026-12-31",
+    "note": "Partial delegation: Section 3.1, the Basic Protocol: σ = s + k·K from the original’s secret s, checked by the proxy with congruence (1), g^σ = v·K^K, and verified under v′ = v·K^K. Section 2 classifies full delegation, partial delegation and delegation by warrant. The flaw: Section 2, condition (i): besides the original signer, only the designated proxy can create a proxy signature — the paper itself leaves the original able to sign as the proxy. The properties: Section 2 lists the original conditions: unforgeability, verifiability, distinguishability, identifiability and undeniability. Challenge: The first exercise: the original signer recomputes the proxy key it issued."
+  },
+  {
+    "label": "The warrant patch, broken",
+    "citation": "Guilin Wang, Feng Bao, Jianying Zhou and Robert H. Deng, “Security Analysis of Some Proxy Signatures,” ICISC 2003, LNCS 2971, 2004, pp. 305–319.",
+    "doi": "10.1007/978-3-540-24691-6_23",
+    "catalogId": "EP2003-0196",
+    "checkedUtc": "2026-12-31",
+    "note": "The flaw: Section 3.1 reviews the Schnorr-based Lee–Kim–Kim scheme, with a signed warrant and the proxy’s own key, and gives the original signer’s forgery this exhibit runs: rA = yB^-1·g^c. The properties: Section 1 restates them as requirements R1 to R5, strong unforgeability and prevention of misuse included, and shows four schemes of the time miss them. Challenge: The second exercise: the original signer cancels the proxy’s own key in the verification key with a chosen commitment."
+  },
+  {
+    "label": "Delegation by certificate, done right",
+    "citation": "Alexandra Boldyreva, Adriana Palacio and Bogdan Warinschi, “Secure Proxy Signature Schemes for Delegation of Signing Rights,” Journal of Cryptology 25(1), 2012, pp. 57–115 (sections cited from the ePrint version 2003/096).",
+    "doi": "10.1007/s00145-010-9082-x",
+    "catalogId": "EP2003-0096",
+    "checkedUtc": "2026-12-31",
+    "note": "Delegation by certificate: Section 4, Construction 4.1: delegation by certificate with the tags 11, 00 and 01 and the designator’s key inside the proxy signature, and the naive version’s two attacks this exhibit shows broken. Theorem 4.2: secure whenever the underlying signature is. The properties: Section 3.2, Definition 3.2: the security notion the table’s rows are measured against — a proxy signature on behalf of an original signer who never designated that proxy for that message is a forgery. Challenge: The last two exercises: the naive certificate scheme, where an ordinary signature passes as a proxy signature, and the tagged construction of their section 4, where it does not."
+  },
+  {
+    "label": "Sanitizable signatures",
+    "citation": "Giuseppe Ateniese, Daniel H. Chou, Breno de Medeiros and Gene Tsudik, “Sanitizable Signatures,” ESORICS 2005, LNCS 3679, pp. 159–177.",
+    "doi": "10.1007/11555827_10",
+    "catalogId": "CL22372",
+    "checkedUtc": "2026-12-31",
+    "note": "Sanitizable signatures: Section 3 defines immutability, privacy, accountability and weak and strong transparency; section 4.2 is the construction this exhibit runs, a chameleon hash on each mutable block; section 4.3 explains why the Krawczyk–Rabin hash exposes the sanitizer’s key."
+  },
+  {
+    "label": "A chameleon hash that keeps its key",
+    "citation": "Giuseppe Ateniese and Breno de Medeiros, “On the Key Exposure Problem in Chameleon Hashes,” SCN 2004, LNCS 3352, 2005, pp. 165–179.",
+    "doi": "10.1007/978-3-540-30598-9_12",
+    "catalogId": "EP2004-0243",
+    "checkedUtc": "2026-12-31",
+    "note": "Sanitizable signatures: Section 4: the twin Nyberg–Rueppel chameleon hash this exhibit uses, r − (y^e·g^s mod p) mod q, and its collision algorithm, which never reveals the trapdoor."
+  },
+  {
+    "label": "Chameleon hashes",
+    "citation": "Hugo Krawczyk and Tal Rabin, “Chameleon Hashing and Signatures,” Cryptology ePrint Archive, Report 1998/010.",
+    "doi": null,
+    "catalogId": "EP1998-0010",
+    "checkedUtc": "2026-12-31",
+    "officialSource": "https://eprint.iacr.org/1998/010",
+    "linkLabel": "eprint.iacr.org/1998/010",
+    "noDoiReason": "The ePrint report has no DOI; the paper's NDSS 2000 version has none either. The report number comes from the Master Catalog Paper ID EP1998-0010; the link was not fetched, as this build does not contact IACR.",
+    "note": "Sanitizable signatures: Chameleon hashing introduced: g^m·y^r, whose trapdoor holder finds collisions — and whose collisions give away the trapdoor, as the last panel of this exhibit computes."
+  },
+  {
+    "label": "Redactable signatures",
+    "citation": "Robert Johnson, David Molnar, Dawn Song and David Wagner, “Homomorphic Signature Schemes,” CT-RSA 2002, LNCS 2271, pp. 244–262.",
+    "doi": "10.1007/3-540-45760-7_17",
+    "catalogId": "CL29925",
+    "checkedUtc": "2026-12-31",
+    "note": "Sanitizable signatures: Redactable signatures, described here but not computed: anyone may delete parts of a signed message and still present a valid signature, with a construction from a tree of hashes."
+  },
+  {
+    "label": "Content extraction",
+    "citation": "Ron Steinfeld, Laurence Bull and Yuliang Zheng, “Content Extraction Signatures,” ICISC 2001, LNCS 2288, 2002, pp. 285–304.",
+    "doi": "10.1007/3-540-45861-1_22",
+    "catalogId": "EP2002-0016",
+    "checkedUtc": "2026-12-31",
+    "note": "Sanitizable signatures: Content extraction signatures, described here but not computed: the owner of a signed document reveals only chosen parts to a verifier, with commitments to each part signed together."
+  }
+]

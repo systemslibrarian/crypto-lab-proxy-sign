@@ -1,0 +1,180 @@
+{
+  "checkedUtc": "2026-12-31",
+  "scope": "Every DOI in src/reading.json resolves in OpenAlex (api.openalex.org/works/doi:…) with the cited title and year, and was checked against Crossref (api.crossref.org/works/…) for ordered authors, venue, volume, issue and pages. Author names follow Crossref (initials where Crossref gives initials; OpenAlex spells two JMSW names differently). BPW: Crossref dates the online version 2010-10-16; volume 25 issue 1 is the 2012 issue cited. RFC 5114 has no pages. All ten papers except RFC 5114 are in the Master Catalog; each was read from the owner's Drive copy (BPW as its ePrint version 2003/096).",
+  "records": [
+    {
+      "doi": "10.1007/BF00196725",
+      "title": "Efficient signature generation by smart cards",
+      "authors": [
+        "Claus Peter Schnorr"
+      ],
+      "year": 1991,
+      "openalexId": "W2095708839",
+      "venue": "Journal of Cryptology",
+      "pages": "161-174",
+      "catalogId": "CL17487",
+      "citation": "C. P. Schnorr, “Efficient Signature Generation by Smart Cards,” Journal of Cryptology 4(3), 1991, pp. 161–174.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/BF00196725",
+      "crossrefChecked": true,
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.17487/RFC5114",
+      "title": "Additional Diffie-Hellman Groups for Use with IETF Standards",
+      "authors": [
+        "Matthew Lepinski",
+        "S. Kent"
+      ],
+      "year": 2008,
+      "openalexId": "W2266595357",
+      "venue": null,
+      "pages": null,
+      "catalogId": null,
+      "citation": "M. Lepinski and S. Kent, “Additional Diffie-Hellman Groups for Use with IETF Standards,” RFC 5114, January 2008.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.17487/RFC5114",
+      "crossrefChecked": true,
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1145/238168.238185",
+      "title": "Proxy signatures for delegating signing operation",
+      "authors": [
+        "Masahiro Mambo",
+        "Keisuke Usuda",
+        "Eiji Okamoto"
+      ],
+      "year": 1996,
+      "openalexId": "W2167179301",
+      "venue": "ACM SIGSAC Conference on Computer and Communications Security (CCS)",
+      "pages": "48-57",
+      "catalogId": "CL10407",
+      "citation": "Masahiro Mambo, Keisuke Usuda and Eiji Okamoto, “Proxy Signatures for Delegating Signing Operation,” ACM CCS 1996, pp. 48–57.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/238168.238185",
+      "crossrefChecked": true,
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1007/978-3-540-24691-6_23",
+      "title": "Security Analysis of Some Proxy Signatures",
+      "authors": [
+        "Guilin Wang",
+        "Feng Bao",
+        "Jianying Zhou",
+        "Robert Huijie Deng"
+      ],
+      "year": 2004,
+      "openalexId": "W1489307270",
+      "venue": "Lecture Notes in Computer Science",
+      "pages": "305-319",
+      "catalogId": "EP2003-0196",
+      "citation": "Guilin Wang, Feng Bao, Jianying Zhou and Robert H. Deng, “Security Analysis of Some Proxy Signatures,” ICISC 2003, LNCS 2971, 2004, pp. 305–319.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-24691-6_23",
+      "crossrefChecked": true,
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1007/s00145-010-9082-x",
+      "title": "Secure Proxy Signature Schemes for Delegation of Signing Rights",
+      "authors": [
+        "Alexandra Boldyreva",
+        "Adriana Palacio",
+        "Bogdan Warinschi"
+      ],
+      "year": 2010,
+      "openalexId": "W1976385711",
+      "venue": "Journal of Cryptology",
+      "pages": "57-115",
+      "catalogId": "EP2003-0096",
+      "citation": "Alexandra Boldyreva, Adriana Palacio and Bogdan Warinschi, “Secure Proxy Signature Schemes for Delegation of Signing Rights,” Journal of Cryptology 25(1), 2012, pp. 57–115 (sections cited from the ePrint version 2003/096).",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/s00145-010-9082-x",
+      "crossrefChecked": true,
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1007/11555827_10",
+      "title": "Sanitizable Signatures",
+      "authors": [
+        "Giuseppe Ateniese",
+        "Daniel H. Chou",
+        "Breno de Medeiros",
+        "Gene Tsudik"
+      ],
+      "year": 2005,
+      "openalexId": "W2915032814",
+      "venue": "Lecture Notes in Computer Science",
+      "pages": "159-177",
+      "catalogId": "CL22372",
+      "citation": "Giuseppe Ateniese, Daniel H. Chou, Breno de Medeiros and Gene Tsudik, “Sanitizable Signatures,” ESORICS 2005, LNCS 3679, pp. 159–177.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/11555827_10",
+      "crossrefChecked": true,
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1007/978-3-540-30598-9_12",
+      "title": "On the Key Exposure Problem in Chameleon Hashes",
+      "authors": [
+        "Giuseppe Ateniese",
+        "Breno de Medeiros"
+      ],
+      "year": 2005,
+      "openalexId": "W1599846125",
+      "venue": "Lecture Notes in Computer Science",
+      "pages": "165-179",
+      "catalogId": "EP2004-0243",
+      "citation": "Giuseppe Ateniese and Breno de Medeiros, “On the Key Exposure Problem in Chameleon Hashes,” SCN 2004, LNCS 3352, 2005, pp. 165–179.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-540-30598-9_12",
+      "crossrefChecked": true,
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": null,
+      "officialSource": "https://eprint.iacr.org/1998/010",
+      "title": "Chameleon Hashing and Signatures",
+      "authors": [
+        "Hugo Krawczyk",
+        "Tal Rabin"
+      ],
+      "catalogId": "EP1998-0010",
+      "citation": "Hugo Krawczyk and Tal Rabin, “Chameleon Hashing and Signatures,” Cryptology ePrint Archive, Report 1998/010.",
+      "note": "No DOI. OpenAlex title search (2026-12-31) found no record of this paper. Title and authors checked against the library copy (Drive, EP1998-0010). The link was not fetched: this build does not contact IACR.",
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1007/3-540-45760-7_17",
+      "title": "Homomorphic Signature Schemes",
+      "authors": [
+        "Robert T. Johnson",
+        "Dávid Molnár",
+        "Dawn Xiaodong Song",
+        "David A. Wagner"
+      ],
+      "year": 2002,
+      "openalexId": "W1594668186",
+      "venue": "Lecture Notes in Computer Science",
+      "pages": "244-262",
+      "catalogId": "CL29925",
+      "citation": "Robert Johnson, David Molnar, Dawn Song and David Wagner, “Homomorphic Signature Schemes,” CT-RSA 2002, LNCS 2271, pp. 244–262.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-45760-7_17",
+      "crossrefChecked": true,
+      "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.1007/3-540-45861-1_22",
+      "title": "Content Extraction Signatures",
+      "authors": [
+        "Ron Steinfeld",
+        "Laurence Bull",
+        "Yuliang Zheng"
+      ],
+      "year": 2002,
+      "openalexId": "W2096472369",
+      "venue": "Lecture Notes in Computer Science",
+      "pages": "285-304",
+      "catalogId": "EP2002-0016",
+      "citation": "Ron Steinfeld, Laurence Bull and Yuliang Zheng, “Content Extraction Signatures,” ICISC 2001, LNCS 2288, 2002, pp. 285–304.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/3-540-45861-1_22",
+      "crossrefChecked": true,
+      "checkedUtc": "2026-12-31"
+    }
+  ]
+}

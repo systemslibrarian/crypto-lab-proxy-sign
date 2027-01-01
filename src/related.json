@@ -1,0 +1,7 @@
+[
+  { "id": "crypto-lab-schnorr-forge", "title": "Schnorr Forge" },
+  { "id": "crypto-lab-blind-sign", "title": "Blind Sign" },
+  { "id": "crypto-lab-ring-sign", "title": "Ring Sign" },
+  { "id": "crypto-lab-confirmer-signatures", "title": "Signature Gate" },
+  { "id": "crypto-lab-frost-threshold", "title": "FROST Threshold" }
+]
