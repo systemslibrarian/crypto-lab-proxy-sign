@@ -82,8 +82,41 @@ Recorded here instead of stopping to ask; each can be revisited by the owner.
     with IACR).
 15. **Not done here:** the GitHub "About" line (the proxy refuses repository-settings writes) and the
     catalog card and port registration (the hub session's steps).
-16. **Outside review, 2027-01-01** (recorded in full in `docs/review-2027-01-01.md`). Revocation stays
-    out of scope and is now said so on the page. No revocation list or trusted timestamp was added (the
+16. **Outside review, 2027-01-01** (recorded in full in `docs/review-2027-01-01.md`). Revocation stayed
+    out of scope and was said so on the page (superseded the same day by item 17: revocation is built). No revocation list or trusted timestamp was added (the
     review asked for no new protocols). The expired case instead shows the same signature passing as of
     the day Bob signed and failing as of Victor's date. The RFC 8247 warning from item 2 and the
     key-prefixed hash from item 4 now appear on the page as lab adaptations.
+17. **Revocation, built (follow-up of 2027-01-01, review P1).** The owner asked for the real thing in
+    place of "out of scope". What was added, all in exhibit 05 and in lab-local code
+    (`src/proxy/revocation.ts`, `src/parties/tsa.ts`):
+    - *Record.* Alice signs `0x02 ‖ lp(certificate id) ‖ u32(revokedOn)` with her own Schnorr key. The
+      tag is the two-bit value 10, the one Construction 4.1's tags (11, 00, 01) leave free, so a record
+      can never be read as a certificate, a proxy signature or a standard signature. The certificate id
+      is SHA-256 of the certificate's tagged payload, R and s, standing in for the serial number an
+      X.509 CRL lists (RFC 5280 §3.3). A record revokes from its date on, inclusive.
+    - *Trust.* The directory publishes records as posted. Victor counts one only if it verifies under
+      the key the certificate verifies under (Alice's) and names this certificate. As RFC 5280 §3.3
+      says of CRLs, a signed list can travel over untrusted servers; so a forged record is refused by
+      its signature, not by the directory.
+    - *Dated proxy signature.* BPW's proxy signature carries no date. Here, in the revocation section
+      only, Bob signs `0x01 ‖ lp(pk_i) ‖ lp(M) ‖ u32(claimedOn)`. The undated encoding of the rest of the
+      exhibit is unchanged, so every earlier KAT, claim and Challenge game stands.
+    - *Two questions.* `lifecycle()` runs the same checks twice: as of the signing date (question 1) and
+      as of Victor's date (question 2). Victor's date is 2027-01-25, inside the window, so a "now"
+      refusal is revocation and never expiry.
+    - *Negative claim.* Without a time-stamp, question 1 takes the date from the signature, which only
+      Bob vouches for; a revoked Bob backdates and passes. Scoped to this verifier, stated on the page,
+      fixture "backdated".
+    - *Time-stamp (optional, kept small).* A time-stamp authority signs `lp("time-stamp") ‖
+      lp(SHA-256(dated payload ‖ R ‖ s)) ‖ u32(time)` with its own key, held in the directory; with one
+      required, question 1 is asked about its date (RFC 3161 §1: showing a signature was applied before
+      its certificate was revoked). Links to the Timestamp Chain lab, checked live.
+    - *Not built.* CRL issue periods and late distribution (Victor sees every record posted by his
+      date), OCSP (RFC 6960; not needed for the terms used, not cited), a compromised time-stamp key,
+      and revocation for the MUO and LKK schemes (their flaw is elsewhere).
+    Sources read at the RFC Editor on 2027-01-01: RFC 5280 §3.3, §5.1.2.6, §5.3.2; RFC 3161 §1. Both
+    DOIs checked in OpenAlex and Crossref (`docs/doi-verification.json`). Size: initial JS 24.59 kB of
+    35 kB gzip; the Challenge chunk, which carries the reading data (now twelve entries), is 9.33 kB of its
+    10 KiB budget.
+

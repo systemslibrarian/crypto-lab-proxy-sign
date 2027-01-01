@@ -114,6 +114,20 @@ out["cert"] = {"xi": hex(xi)[2:], "xj": hex(xj)[2:], "kc": hex(kc)[2:], "kp": he
                "naiveCertPayload": cert_body[1:].hex(), "naiveProxyPayload": msg.encode().hex(),
                "cert": schnorr(xi, cert_body, kc), "sig": schnorr(xj, proxy_body, kp)}
 
+# Revocation (lab adaptation, src/proxy/revocation.ts): certificate id, the record 10 || id || date,
+# the dated proxy payload 01 || pk_i || M || date, and a time-stamp over the signature's imprint.
+cs = out["cert"]["cert"]
+cid = hashlib.sha256(cert_body + el(int(cs["R"], 16)) + sc(int(cs["s"], 16))).digest()
+kr_, kd, xt, kt = det("kat/rev/k"), det("kat/rev/kd"), det("kat/rev/xt"), det("kat/rev/kt")
+rev_body = b"\x02" + lp(cid) + (20270120).to_bytes(4, "big")
+dated_body = b"\x01" + lp(el(yi)) + lp(msg.encode()) + (20270115).to_bytes(4, "big")
+dated_sig = schnorr(xj, dated_body, kd)
+imprint = hashlib.sha256(dated_body + el(int(dated_sig["R"], 16)) + sc(int(dated_sig["s"], 16))).digest()
+ts_body = lp(b"time-stamp") + lp(imprint) + (20270122).to_bytes(4, "big")
+out["revocation"] = {"certId": cid.hex(), "revokedOn": 20270120, "k": hex(kr_)[2:], "payload": rev_body.hex(), "record": schnorr(xi, rev_body, kr_),
+                     "claimedOn": 20270115, "kd": hex(kd)[2:], "datedPayload": dated_body.hex(), "datedSig": dated_sig,
+                     "xt": hex(xt)[2:], "kt": hex(kt)[2:], "stampTime": 20270122, "imprint": imprint.hex(), "stampPayload": ts_body.hex(), "stamp": schnorr(xt, ts_body, kt)}
+
 # AdM chameleon hash: CH = ρ − (y^e · g^δ mod p) mod q, e = H("adm-ch", m, ρ as 32 bytes)
 xs, rho, delta, k2 = det("kat/adm/x"), det("kat/adm/rho"), det("kat/adm/delta"), det("kat/adm/k2")
 ys = pow(G, xs, P)

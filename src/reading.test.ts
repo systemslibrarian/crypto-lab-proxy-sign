@@ -15,7 +15,7 @@ const generatedSection = page.slice(
   page.indexOf('<!-- BEGIN GENERATED FURTHER READING -->'),
   page.indexOf('<!-- END GENERATED FURTHER READING -->'),
 );
-const expectedDois = ['10.1007/BF00196725', '10.17487/RFC5114', '10.1145/238168.238185', '10.1007/978-3-540-24691-6_23', '10.1007/s00145-010-9082-x', '10.1007/11555827_10', '10.1007/978-3-540-30598-9_12', '10.1007/3-540-45760-7_17', '10.1007/3-540-45861-1_22'];
+const expectedDois = ['10.1007/BF00196725', '10.17487/RFC5114', '10.1145/238168.238185', '10.1007/978-3-540-24691-6_23', '10.1007/s00145-010-9082-x', '10.17487/RFC5280', '10.17487/RFC3161', '10.1007/11555827_10', '10.1007/978-3-540-30598-9_12', '10.1007/3-540-45760-7_17', '10.1007/3-540-45861-1_22'];
 const markerOf = (link: { doi?: string | null; url?: string; officialSource?: string }): string =>
   link.doi ? `doi:${link.doi}` : (link.url ?? link.officialSource)!;
 

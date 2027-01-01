@@ -690,6 +690,16 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
     await expect(page.locator('#ce-out .verdict[data-verdict="rejected"]')).toHaveCount(1);
   }
   await scanAt('Certificate: the old-key edge case rejected');
+  await page.locator('#rv-case').selectOption('backdated');
+  await expect(page.locator('#rv-limit')).toHaveCount(1);
+  await scanAt('Revocation: backdated, every check green — the negative claim');
+  await page.locator('#rv-case').selectOption('backdated-stamped');
+  await expect(page.locator('#rv-then .verdict[data-verdict="then-rejected"]')).toHaveCount(1);
+  await scanAt('Revocation: a trusted time-stamp stops the backdating');
+  await page.locator('#rv-case').selectOption('forged-revocation');
+  await expect(page.locator('#rv-records [data-counted="false"]')).toHaveCount(1);
+  await page.locator('#rv-raw > summary').click();
+  await scanAt('Revocation: a forged record ignored, data open');
   await page.locator('#ce-case').selectOption('honest');
   await page.locator('#ce-mode').selectOption('naive');
   await expect(page.locator('#ce-out .verdict[data-verdict="standard-accepted"]')).toHaveCount(1);

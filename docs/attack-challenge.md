@@ -63,4 +63,6 @@ paragraph on what makes a proxy signature attributable to the proxy.
 - Krawczyk and Rabin, “Chameleon Hashing and Signatures,” ePrint 1998/010 (no DOI) — https://eprint.iacr.org/1998/010
 - Johnson, Molnar, Song and Wagner, “Homomorphic Signature Schemes,” CT-RSA 2002 — doi:10.1007/3-540-45760-7_17
 - Steinfeld, Bull and Zheng, “Content Extraction Signatures,” ICISC 2001 — doi:10.1007/3-540-45861-1_22
+- Cooper et al., RFC 5280 (2008), certificate revocation lists (exhibit 05’s revocation records) — doi:10.17487/RFC5280
+- Adams, Cain, Pinkas and Zuccherato, RFC 3161 (2001), time-stamps (exhibit 05’s backdating check) — doi:10.17487/RFC3161
 - Boldyreva, Palacio and Warinschi, “Secure Proxy Signature Schemes for Delegation of Signing Rights,” J. Cryptology 2012 — doi:10.1007/s00145-010-9082-x

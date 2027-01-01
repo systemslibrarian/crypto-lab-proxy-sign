@@ -32,6 +32,8 @@ const RFC5114 = '10.17487/RFC5114';
 const MUO = '10.1145/238168.238185';
 const WBZD = '10.1007/978-3-540-24691-6_23';
 const BPW = '10.1007/s00145-010-9082-x';
+const RFC5280 = '10.17487/RFC5280';
+const RFC3161 = '10.17487/RFC3161';
 const ACDMT = '10.1007/11555827_10';
 const ADM = '10.1007/978-3-540-30598-9_12';
 const KR = 'https://eprint.iacr.org/1998/010';
@@ -43,6 +45,8 @@ const SHORT_NAMES: Readonly<Record<string, string>> = {
   [MUO]: 'Mambo, Usuda and Okamoto (ACM CCS 1996)',
   [WBZD]: 'Wang, Bao, Zhou and Deng (ICISC 2003)',
   [BPW]: 'Boldyreva, Palacio and Warinschi (J. Cryptology 2012)',
+  [RFC5280]: 'RFC 5280 (2008)',
+  [RFC3161]: 'RFC 3161 (2001)',
   [ACDMT]: 'Ateniese, Chou, de Medeiros and Tsudik (ESORICS 2005)',
   [ADM]: 'Ateniese and de Medeiros (SCN 2004)',
   [KR]: 'Krawczyk and Rabin (ePrint 1998/010)',
@@ -82,6 +86,8 @@ export const EXHIBIT_NOTES = {
   ],
   'panel-cert': [
     { paper: BPW, why: 'Section 4, Construction 4.1: delegation by certificate with the tags 11, 00 and 01 and the designator’s key inside the proxy signature, and the naive version’s two attacks this exhibit shows broken. Theorem 4.2: secure whenever the underlying signature is.' },
+    { paper: RFC5280, why: 'Section 3.3: a certificate revocation list is signed by its issuer and may be passed on through untrusted servers, each revoked certificate named by its serial number; section 5.1.2.6 gives each entry the date the revocation occurred. The revocation records here follow that shape, with a hash of the certificate in place of a serial number.' },
+    { paper: RFC3161, why: 'Section 1: a time-stamp shows that a datum existed before a given time, which can show that a signature was applied before its certificate was revoked — the check that stops the backdating shown here.' },
   ],
   'panel-props': [
     { paper: BPW, why: 'Section 3.2, Definition 3.2: the security notion the table’s rows are measured against — a proxy signature on behalf of an original signer who never designated that proxy for that message is a forgery.' },

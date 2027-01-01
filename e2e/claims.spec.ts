@@ -206,8 +206,8 @@ test.describe('displayed claims', () => {
     await openTab(page, /By certificate/);
     const life = page.locator('#ce-lifecycle');
     await expect(life).toBeVisible();
-    for (const t of ['Registered key', 'Currently authorised key', 'Expiration', 'Revocation — out of scope', 'What a valid signature shows']) await expect(life.locator('dt', { hasText: t })).toHaveCount(1);
-    await expect(life).toContainText('None is built here: this verifier accepts a certificate until its window ends.');
+    for (const t of ['Registered key', 'Currently authorised key', 'Expiration', 'Revocation', 'What a valid signature shows']) await expect(life.locator('dt', { hasText: t })).toHaveCount(1);
+    await expect(life).toContainText('Victor counts a record only if it verifies under her key.');
     await expect(life).toContainText('Not that the key was never stolen or shared');
     await expect(page.locator('#ce-out .verdict[data-verdict="valid"]')).toContainText('made with the key Alice certified for Bob');
     await expect(page.locator('#ce-historical')).toHaveCount(0);
@@ -258,5 +258,124 @@ test.describe('displayed claims', () => {
     await expect(t.locator('tr[data-row="accountability"] th')).toHaveText('Accountability');
     await expect(t.locator('tr[data-row="accountability"]')).toContainText('a judge shown both openings decides');
     await expect(page.locator('#sa-original li').first()).toContainText(/\((mutable|fixed) —/);
+  });
+
+  // ── Follow-up 2027-01-01: revocation built (review P1) ────────────────────
+  type RV = {
+    case: string; aliceY: string; bobPk: string; tsaY: string | null; message: string;
+    certificate: { j: string; warrant: { prefix: string; notBefore: number; notAfter: number }; pk: string; R: string; s: string };
+    certId: string; signature: { claimedOn: number; R: string; s: string }; actuallySignedOn: number;
+    records: { by: string; certId: string; revokedOn: number; R: string; s: string; counted: boolean }[];
+    timeStamp: { time: number; R: string; s: string } | null;
+    then: { day: number; source: string; ok: boolean; reason: string }; now: { day: number; ok: boolean; reason: string };
+  };
+  /** Everything Victor does, redone here from the documented encodings: both questions answered independently. */
+  function rederive(d: RV): { counted: boolean[]; then: boolean; now: boolean; thenDay: number } {
+    const c = d.certificate, aliceY = big(d.aliceY);
+    const certBody = Buffer.concat([Buffer.from([0]), lp(Buffer.from(c.j)), lp(bytesOf(big(c.pk), 256)), lp(warrant(c.warrant))]);
+    const id = createHash('sha256').update(Buffer.concat([certBody, bytesOf(big(c.R), 256), bytesOf(big(c.s), 32)])).digest('hex');
+    expect(d.certId).toBe(id);
+    const certOk = schnorrOk(aliceY, certBody, big(c.R), big(c.s));
+    const dated = Buffer.concat([Buffer.from([1]), lp(bytesOf(aliceY, 256)), lp(Buffer.from(d.message)), u32(d.signature.claimedOn)]);
+    const sigOk = schnorrOk(big(c.pk), dated, big(d.signature.R), big(d.signature.s)) && c.pk === d.bobPk;
+    const counted = d.records.map((r) => r.certId === id && schnorrOk(aliceY, Buffer.concat([Buffer.from([2]), lp(Buffer.from(r.certId, 'hex')), u32(r.revokedOn)]), big(r.R), big(r.s)));
+    let thenDay = d.signature.claimedOn, stampOk = true;
+    if (d.tsaY !== null) {
+      const ts = d.timeStamp!;
+      const imprint = createHash('sha256').update(Buffer.concat([dated, bytesOf(big(d.signature.R), 256), bytesOf(big(d.signature.s), 32)])).digest();
+      stampOk = schnorrOk(big(d.tsaY), Buffer.concat([lp(Buffer.from('time-stamp')), lp(imprint), u32(ts.time)]), big(ts.R), big(ts.s));
+      thenDay = ts.time;
+    }
+    const authorised = (day: number): boolean => certOk && sigOk && d.message.startsWith(c.warrant.prefix) && c.warrant.notBefore <= day && day <= c.warrant.notAfter && !d.records.some((r, i) => counted[i] && r.revokedOn <= day);
+    return { counted, then: stampOk && authorised(thenDay), now: authorised(d.now.day), thenDay };
+  }
+  async function rvCase(page: Page, c: string): Promise<RV> {
+    await page.locator('#rv-case').selectOption(c);
+    await expect.poll(async () => (await raw<RV>(page, 'rv-raw')).case).toBe(c);
+    return raw<RV>(page, 'rv-raw');
+  }
+
+  test('revocation: each case re-derived outside the page — the record verified under Alice’s key, then and now answered separately', async ({ page }) => {
+    await boot(page, 'dark');
+    await openTab(page, /By certificate/);
+    // Typed from the dates: signed 01-15 or 01-22, revoked from 01-20, checked 01-25, window 01-01..01-31.
+    const expected: Record<string, [boolean, boolean]> = { 'in-force': [true, true], 'revoked-later': [true, false], 'signed-after': [false, false], 'forged-revocation': [true, true] };
+    for (const [c, [then, now]] of Object.entries(expected)) {
+      const d = await rvCase(page, c);
+      const x = rederive(d);
+      expect([x.then, x.now], c).toEqual([then, now]);
+      expect([d.then.ok, d.now.ok], c).toEqual([then, now]);
+      expect(d.records.map((r) => r.counted), c).toEqual(x.counted);
+      expect(d.now.day).toBe(20270125);
+      await expect(page.locator('#rv-then .verdict')).toHaveAttribute('data-verdict', then ? 'then-valid' : 'then-rejected');
+      await expect(page.locator('#rv-now .verdict')).toHaveAttribute('data-verdict', now ? 'now-valid' : 'now-rejected');
+      if (!now) await expect(page.locator('#rv-now [data-check="not-revoked"]')).toHaveAttribute('data-ok', 'false');
+    }
+    // The forged record: it does not verify under Alice's key here either, and it revoked nothing.
+    const f = await rvCase(page, 'forged-revocation');
+    expect(f.records.map((r) => r.by)).toEqual(['Mallory']);
+    expect(rederive(f).counted).toEqual([false]);
+    await expect(page.locator('#rv-records [data-record="0"]')).toHaveAttribute('data-counted', 'false');
+    await expect(page.locator('#rv-records')).toContainText('IGNORED — it does not verify under Alice’s key');
+    const r = await rvCase(page, 'revoked-later');
+    expect(rederive(r).counted).toEqual([true]);
+    await expect(page.locator('#rv-records')).toContainText('COUNTED — signed by Alice');
+  });
+
+  test('the negative claim (revocation): a revoked proxy backdates — question 1 passes with every check green; a trusted time-stamp stops it', async ({ page }) => {
+    await boot(page, 'dark');
+    await openTab(page, /By certificate/);
+    // 1. Reached through the UI.
+    const d = await rvCase(page, 'backdated');
+    // 2. Re-derived here: Bob signed on the 22nd, after the revocation of the 20th, and wrote the 15th.
+    const x = rederive(d);
+    expect(d.actuallySignedOn).toBe(20270122);
+    expect(d.signature.claimedOn).toBe(20270115);
+    expect(d.records[0].revokedOn).toBe(20270120);
+    expect(x.counted).toEqual([true]);
+    expect(d.actuallySignedOn).toBeGreaterThan(d.records[0].revokedOn);
+    expect([x.then, x.now]).toEqual([true, false]);
+    expect(d.then.source).toBe('claimed');
+    // 3. Every enforced check on question 1 is green.
+    const then = page.locator('#rv-then');
+    const keys = await then.locator('[data-check]').evaluateAll((n) => n.map((e) => `${(e as HTMLElement).dataset.check}:${(e as HTMLElement).dataset.ok}`));
+    expect(keys.map((k) => k.split(':')[0])).toEqual(['cert', 'proxy-registered', 'proxy-sig', 'in-space', 'in-validity', 'not-revoked']);
+    for (const k of keys) expect(k.endsWith(':true'), k).toBe(true);
+    await expect(then.locator('[data-enforced="false"]')).toHaveCount(0);
+    await expect(then.locator('.verdict[data-verdict="then-valid"]')).toBeVisible();
+    await expect(page.locator('#rv-now .verdict[data-verdict="now-rejected"]')).toBeVisible();
+    // 4. The limitation is on screen in this state.
+    const claim = page.locator('#rv-limit[data-claim="negative"]');
+    await expect(claim).toBeVisible();
+    await expect(claim).toContainText('Without a trusted time-stamp on the signature, a revoked proxy can backdate, and the historical check cannot tell.');
+    // With a trusted time-stamp, question 1 is asked about the stamp's date, and fails.
+    const s = await rvCase(page, 'backdated-stamped');
+    const y = rederive(s);
+    expect(y.thenDay).toBe(20270122);
+    expect(s.signature.claimedOn).toBe(20270115);
+    expect([y.then, y.now]).toEqual([false, false]);
+    expect([s.then.ok, s.then.day, s.then.source]).toEqual([false, 20270122, 'time-stamp']);
+    await expect(page.locator('#rv-then [data-check="time-stamp"]')).toHaveAttribute('data-ok', 'true');
+    await expect(page.locator('#rv-then [data-check="not-revoked"]')).toHaveAttribute('data-ok', 'false');
+    await expect(page.locator('#rv-limit')).toHaveCount(0);
+    await expect(page.getByRole('link', { name: 'the Timestamp Chain lab' })).toHaveAttribute('href', 'https://systemslibrarian.github.io/crypto-lab-timestamp-chain/');
+  });
+
+  test('revocation: the control and both questions are labelled, and each verdict is announced', async ({ page }) => {
+    await boot(page, 'dark');
+    await openTab(page, /By certificate/);
+    await expect(page.getByRole('region', { name: 'Revocation: authorised then, authorised now' })).toBeVisible();
+    const sel = page.getByRole('combobox', { name: 'Revocation case' });
+    await expect(sel).toHaveAttribute('id', 'rv-case');
+    await expect(page.locator('#rv-out')).toHaveAttribute('aria-live', 'polite');
+    await expect(page.getByRole('list', { name: '1. Was the key authorised when the signature was made? — Victor’s checks' })).toBeVisible();
+    await expect(page.getByRole('list', { name: '2. Is it authorised now? — Victor’s checks' })).toBeVisible();
+    await expect(page.getByRole('list', { name: 'What happened, by date' })).toBeVisible();
+    await sel.selectOption('revoked-later');
+    await expect(page.locator('#rv-out').getByRole('status').filter({ hasText: 'AUTHORISED THEN — on 2027-01-15' })).toBeVisible();
+    await expect(page.locator('#rv-out').getByRole('status').filter({ hasText: 'NOT AUTHORISED NOW — the certificate is revoked on 2027-01-25: Alice revoked it from 2027-01-20.' })).toBeVisible();
+    await sel.selectOption('forged-revocation');
+    await expect(page.getByRole('list', { name: 'Victor’s checks on revocation record 1' })).toBeVisible();
+    await expect(page.locator('#rv-out').getByRole('status').filter({ hasText: 'IGNORED' })).toBeVisible();
   });
 });

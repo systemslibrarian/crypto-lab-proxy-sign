@@ -1,6 +1,6 @@
 {
   "checkedUtc": "2026-12-31",
-  "scope": "Every DOI in src/reading.json resolves in OpenAlex (api.openalex.org/works/doi:…) with the cited title and year, and was checked against Crossref (api.crossref.org/works/…) for ordered authors, venue, volume, issue and pages. Author names follow Crossref (initials where Crossref gives initials; OpenAlex spells two JMSW names differently). BPW: Crossref dates the online version 2010-10-16; volume 25 issue 1 is the 2012 issue cited. RFC 5114 has no pages. All ten papers except RFC 5114 are in the Master Catalog; each was read from the owner's Drive copy (BPW as its ePrint version 2003/096).",
+  "scope": "Every DOI in src/reading.json resolves in OpenAlex (api.openalex.org/works/doi:…) with the cited title and year, and was checked against Crossref (api.crossref.org/works/…) for ordered authors, venue, volume, issue and pages. Author names follow Crossref (initials where Crossref gives initials; OpenAlex spells two JMSW names differently). BPW: Crossref dates the online version 2010-10-16; volume 25 issue 1 is the 2012 issue cited. RFC 5114 has no pages. All ten papers except RFC 5114 are in the Master Catalog; each was read from the owner's Drive copy (BPW as its ePrint version 2003/096). Added 2027-01-01: RFC 5280 and RFC 3161 (revocation and time-stamps in exhibit 05), each resolved in OpenAlex and Crossref and read at the RFC Editor; like RFC 5114 they have no pages and no Master Catalog copy.",
   "records": [
     {
       "doi": "10.1007/BF00196725",
@@ -89,6 +89,48 @@
       "metadataSource": "https://api.openalex.org/works/doi:10.1007/s00145-010-9082-x",
       "crossrefChecked": true,
       "checkedUtc": "2026-12-31"
+    },
+    {
+      "doi": "10.17487/RFC5280",
+      "title": "Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile",
+      "authors": [
+        "D. Cooper",
+        "S. Santesson",
+        "S. Farrell",
+        "Sharon Boeyen",
+        "Russ Housley",
+        "William T. Polk"
+      ],
+      "year": 2008,
+      "openalexId": "W4298051233",
+      "venue": null,
+      "pages": null,
+      "catalogId": null,
+      "citation": "D. Cooper, S. Santesson, S. Farrell, S. Boeyen, R. Housley and W. Polk, “Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile,” RFC 5280, May 2008.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.17487/RFC5280",
+      "crossrefChecked": true,
+      "checkedUtc": "2027-01-01",
+      "readAt": "https://www.rfc-editor.org/rfc/rfc5280.txt (sections 3.3, 5.1.2.6 and 5.3.2 read 2027-01-01); Crossref: RFC Editor, May 2008, six authors in this order"
+    },
+    {
+      "doi": "10.17487/RFC3161",
+      "title": "Internet X.509 Public Key Infrastructure Time-Stamp Protocol (TSP)",
+      "authors": [
+        "Carlisle M. Adams",
+        "Patrick Cain",
+        "Denis Pinkas",
+        "Robert J. Zuccherato"
+      ],
+      "year": 2001,
+      "openalexId": "W1877684430",
+      "venue": null,
+      "pages": null,
+      "catalogId": null,
+      "citation": "C. Adams, P. Cain, D. Pinkas and R. Zuccherato, “Internet X.509 Public Key Infrastructure Time-Stamp Protocol (TSP),” RFC 3161, August 2001.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.17487/RFC3161",
+      "crossrefChecked": true,
+      "checkedUtc": "2027-01-01",
+      "readAt": "https://www.rfc-editor.org/rfc/rfc3161.txt (section 1 read 2027-01-01); Crossref: RFC Editor, August 2001, four authors in this order"
     },
     {
       "doi": "10.1007/11555827_10",

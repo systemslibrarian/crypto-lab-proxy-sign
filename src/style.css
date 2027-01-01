@@ -652,3 +652,9 @@ fieldset.controls legend { padding: 0 .4rem; font-weight: 600; }
 .terms dd { margin: 0; }
 #ce-lifecycle > p { margin: 0; }
 @media (max-width: 560px) { .terms { grid-template-columns: 1fr; } .terms dd { margin-bottom: 0.4rem; } }
+
+/* Follow-up 2027-01-01: revocation, then and now. */
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.3rem; }
+.tl-date { font-family: var(--mono); font-weight: 700; color: var(--text); }
+#rv-questions h4, #rv-records h4 { margin: 0 0 0.3rem; }
+#rv-questions .sig-card > p { margin: 0 0 0.3rem; color: var(--text-dim); }

@@ -6,6 +6,7 @@
 import * as muo from '../proxy/muo';
 import * as lkk from '../proxy/lkk';
 import * as cert from '../proxy/cert';
+import * as rev from '../proxy/revocation';
 import { gExp, hashToScalar, Q, scalarBytes, scalarFrom } from '../group/group';
 import { sign, type Signature } from '../group/schnorr';
 import { enc } from '../group/bytes';
@@ -94,6 +95,13 @@ export class OriginalSigner {
       out.push({ label: `signs with ${who}, under a certificate she writes naming ${j} with the matching key`, ps: { j, warrant: w, pk: mine, cert: cert.certify(this.#x, j, mine, w, mode, this.#random), sig } });
     }
     return out;
+  }
+
+  /** Withdraw a certificate before it expires: a record signed with x, posted to the directory. */
+  revoke(id: string, revokedOn: number): rev.RevocationRecord {
+    const r = rev.revoke(this.#x, id, revokedOn, this.#random);
+    this.sent.push(r);
+    return r;
   }
 
   /** A standard signature (BPW tag 11, or untagged in naive mode). */

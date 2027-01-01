@@ -5,6 +5,7 @@
 import * as muo from '../proxy/muo';
 import * as lkk from '../proxy/lkk';
 import * as cert from '../proxy/cert';
+import * as rev from '../proxy/revocation';
 import { enc } from '../group/bytes';
 import type { Verdict } from '../group/checks';
 import { Q } from '../group/group';
@@ -12,6 +13,7 @@ import { keygen, sign, verify, type KeyPair, type Signature } from '../group/sch
 import type { Warrant } from '../proxy/warrant';
 import { OriginalSigner } from './original';
 import { ProxySigner } from './proxy';
+import { TimeStampAuthority } from './tsa';
 import { DEFAULT_BYTES, type RandomBytes } from '../rng';
 
 export const TODAY = 20270115;
@@ -171,6 +173,62 @@ export function certRun(caseId: CertCase, mode: cert.CertMode, random: RandomByt
     aliceAttempts: s.alice.certAttempts(NAMES.proxy, s.bob.y, WARRANT, ALICE_MESSAGE, mode).map((a) => ({ label: a.label, verdict: cert.verifyProxy(s.alice.y, ALICE_MESSAGE, a.ps, TODAY, s.directory, mode) })),
     standardAsProxy,
   };
+}
+
+/* ── Exhibit 05, continued: revocation, then and now ─────────────────── */
+
+export const REVOKED_ON = 20270120;
+export const SIGNED_LATE = 20270122;
+export const CHECKED_ON = 20270125;
+export const FORGED_REVOKED_ON = 20270110;
+
+export type RevCase = 'in-force' | 'revoked-later' | 'signed-after' | 'backdated' | 'backdated-stamped' | 'forged-revocation';
+export interface RevocationRun {
+  readonly caseId: RevCase;
+  readonly aliceY: bigint;
+  readonly bobPk: bigint;
+  readonly tsaY: bigint | null;
+  readonly message: string;
+  /** The day Bob really signed, known to the simulation and to nobody Victor can ask. */
+  readonly actuallySignedOn: number;
+  readonly ps: rev.DatedProxySignature;
+  readonly certId: string;
+  /** Who posted each record in the directory. */
+  readonly posted: { by: string; record: rev.RevocationRecord }[];
+  readonly token: rev.TimeStamp | null;
+  readonly today: number;
+  readonly result: rev.Lifecycle;
+}
+
+/**
+ * Alice certifies Bob; Bob signs; perhaps Alice revokes; Victor asks both questions on 2027-01-25,
+ * inside the warrant's window, so any "now" refusal is revocation and not expiry.
+ */
+export function revocationRun(caseId: RevCase, random: RandomBytes = DEFAULT_BYTES): RevocationRun {
+  const s = certSetup(random);
+  const message = HONEST_MESSAGE;
+  const late = caseId === 'signed-after' || caseId === 'backdated' || caseId === 'backdated-stamped';
+  const actuallySignedOn = late ? SIGNED_LATE : TODAY;
+  // Backdating: Bob signs on the 22nd and writes the 15th.
+  const claimedOn = caseId === 'backdated' || caseId === 'backdated-stamped' ? TODAY : actuallySignedOn;
+  const ps = s.bob.certSignDated(message, claimedOn);
+  if (!ps) throw new Error('The honest message is inside ω.');
+  const id = rev.certId(ps);
+  const posted: { by: string; record: rev.RevocationRecord }[] = [];
+  if (caseId !== 'in-force' && caseId !== 'forged-revocation') posted.push({ by: NAMES.original, record: s.alice.revoke(id, REVOKED_ON) });
+  if (caseId === 'forged-revocation') {
+    const mallory = keygen(random);
+    posted.push({ by: NAMES.thief, record: rev.revoke(mallory.x, id, FORGED_REVOKED_ON, random) });
+  }
+  let tsa: TimeStampAuthority | null = null;
+  let token: rev.TimeStamp | null = null;
+  if (caseId === 'backdated-stamped') {
+    tsa = new TimeStampAuthority(random);
+    token = tsa.stamp(rev.imprint(s.alice.y, message, ps), actuallySignedOn);
+  }
+  const directory: cert.Directory = tsa ? new Map([...s.directory, ['Time-stamp authority', [tsa.y]]]) : s.directory;
+  const result = rev.lifecycle(s.alice.y, message, ps, CHECKED_ON, directory, posted.map((p) => p.record), tsa ? { key: directory.get('Time-stamp authority')![0], token } : undefined);
+  return { caseId, aliceY: s.alice.y, bobPk: s.bob.y, tsaY: tsa?.y ?? null, message, actuallySignedOn, ps, certId: id, posted, token, today: CHECKED_ON, result };
 }
 
 /* ── Exhibit 06: the property table, every cell measured ───────────────── */

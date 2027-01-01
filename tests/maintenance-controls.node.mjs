@@ -105,6 +105,8 @@ test('browser claims pin the Schnorr check, MUO, the negative claim, LKK, certif
   assert.match(claims, /delegation by certificate: honest signature re-verified outside the page/);
   assert.match(claims, /properties: every measured cell matches what the papers say about each scheme/);
   assert.match(claims, /sanitizable: the changed block opens the same chameleon hash outside the page/);
+  assert.match(claims, /revocation: each case re-derived outside the page/);
+  assert.match(claims, /the negative claim \(revocation\): a revoked proxy backdates/);
 });
 
 test('the production build enforces maintenance controls', () => {

@@ -2,7 +2,7 @@
 
 **Proxy signatures · MUO partial delegation · delegation by certificate**
 
-Browser-based proxy signatures — Mambo–Usuda–Okamoto partial delegation, the Lee–Kim–Kim warrant scheme and Boldyreva–Palacio–Warinschi certificates side by side, with real Schnorr signatures in a 2048-bit group, sanitizable signatures on chameleon hashes, and the original signer forging “proxy” signatures that only the certificate scheme stops
+Browser-based proxy signatures — Mambo–Usuda–Okamoto partial delegation, the Lee–Kim–Kim warrant scheme and Boldyreva–Palacio–Warinschi certificates side by side, with real Schnorr in a 2048-bit group, sanitizable signatures, signed revocation, and a revoked proxy backdating past every check until a trusted time-stamp stops it
 
 ## What It Is
 
@@ -23,8 +23,8 @@ as a second kind of delegation, **sanitizable signatures** (Ateniese, Chou, de M
 ESORICS 2005) built on the key-exposure-free AdM chameleon hash.
 
 Security model: the adversary is the original signer acting against her proxy (or a thief with one of
-the proxy's retired keys); the verifier, the directory of public keys, the group and the hash are
-trusted. What is real: every key, signature, hash and verification. What is modelled: the parties run
+the proxy's retired keys, or a revoked proxy who backdates); the verifier, the directory of public
+keys, the group and the hash are trusted, and so is the time-stamp authority where one is required. What is real: every key, signature, hash and verification. What is modelled: the parties run
 in one page, the "secure channel" is a function call, and the directory is a map. **Not production
 software — a teaching demo.**
 
@@ -44,9 +44,16 @@ software — a teaching demo.**
    01‖pk_A‖M with Bob's own key; edge cases (expired warrant, message outside ω, s ≥ q, a thief with
    Bob's old registered key), Alice's attempts, and the naive scheme (marked broken) where Bob's
    ordinary signature becomes a proxy signature. Lifecycle terms are defined on the page — registered
-   key, currently authorised key, expiration, and revocation (out of scope: no revocation list) — and
-   the expired case shows the same signature passing every check as of the day Bob signed and failing
-   as of Victor's date: "authorised when he signed?" and "authorised now?" are separate questions.
+   key, currently authorised key, expiration, revocation — and the expired case shows the same
+   signature passing every check as of the day Bob signed and failing as of Victor's date.
+   **Revocation** is built: Alice signs a record (the certificate's id and the date it stops
+   authorising, tag 10) and posts it to the directory; Victor counts it only if it verifies under her
+   key, so a forged record revokes nothing. Bob's signature here carries a date he writes, and Victor
+   answers two questions separately: *was the key authorised when the signature says it was made?*
+   and *is it authorised now?* A revoked Bob who backdates passes the first with every check green
+   (the second negative claim); with a trusted time-stamp required, the first is asked about the
+   stamp's date and fails. Six cases: in force, revoked later, signed after revocation, backdated,
+   backdated with a time-stamp, and a forged revocation.
 6. **Properties** — four schemes × five properties, every cell measured by running the scheme.
 7. **Sanitizable signatures** — the signer marks mutable blocks; the sanitizer changes one with its
    chameleon-hash trapdoor and the signature still verifies; a fixed block cannot change; a judge
@@ -103,11 +110,11 @@ npm run test:student-mutations
 
 ## Build & Verify
 
-- **Unit tests (Vitest): 47 tests in 7 files** — RFC 5114 A.3 known answers; SHA-256 against
+- **Unit tests (Vitest): 57 tests in 8 files** — RFC 5114 A.3 known answers; SHA-256 against
   node:crypto up to five blocks; hash-to-scalar, Schnorr, MUO, LKK and WBZD, BPW payloads and
   signatures, AdM and KR chameleon hashes against vectors derived by an independent Python script;
   acceptance checks A (100 seeded delegations), B and C; every fail-closed path by name; invariant 2;
-  the expired signature as of its signing day and of Victor's date (review P1); the Challenge game, its fail-closed paths and its shared fixtures; randomness; the reading list.
+  the expired signature as of its signing day and of Victor's date (review P1); revocation (ten tests: Python-derived KATs for the certificate id, the record, the dated payload and the time-stamp; forged, re-dated, Bob-signed and other-certificate records refused; the inclusive revocation day; backdating; the time-stamp, missing, self-made or covering another signature); the Challenge game, its fail-closed paths and its shared fixtures; randomness; the reading list.
 - **Known-answer sources:** none of the proxy or sanitizable-signature papers prints a test value
   (recorded paper by paper in [docs/kat-sources.md](docs/kat-sources.md)); RFC 5114's Appendix A.3
   does. Other vectors come from `scripts/derive_kats.py` (`src/kat/derived-vectors.json`).
@@ -115,20 +122,20 @@ npm run test:student-mutations
   views, answers and verdicts, the worked program, control and starter, limits and sticky failure, an
   oracle with six methods and nothing else in a separate process, async programs, the 4-second limit
   and the `run_game.py` command. Passes on Python 3.13 and 3.14.
-- **Claims suite (Playwright): 25 tests** — ten displayed-claim tests that re-derive the page from the
+- **Claims suite (Playwright): 28 tests** — thirteen displayed-claim tests that re-derive the page from the
   JSON each exhibit publishes with BigInt and node:crypto written in the test (Schnorr, MUO, the
   negative-claim fixture, LKK, certificates and every edge case, the property table against the
-  papers, sanitizable signatures and the KR trapdoor, and the three review checks of 2027-01-01: the lifecycle terms and the expired signature re-verified on both dates, the lab-adaptations and RFC 8247 notes, and the two-kinds-of-delegation table), the reading section, and 14 Challenge tests.
+  papers, sanitizable signatures and the KR trapdoor, and the three review checks of 2027-01-01: the lifecycle terms and the expired signature re-verified on both dates, the lab-adaptations and RFC 8247 notes, and the two-kinds-of-delegation table; then revocation: every case re-derived with the test's own SHA-256 and Schnorr, the backdating fixture, and the labels and announcements), the reading section, and 14 Challenge tests.
 - **Accessibility gate: 4 full-drive tests** — axe-core WCAG 2.1 A/AA plus arithmetic and non-text
   contrast, reflow at 380px, scroll-region and focus oracles over every driven state, dark and light.
 - **Maintenance controls: 12 tests**, plus 2 publish-request and 6 runner-pin tests.
-- **Mutation ledgers: 38 of 38 killed** — 25 in `scripts/mutate.mjs` (the brief's five: σ without K,
+- **Mutation ledgers: 48 of 48 killed** — 35 in `scripts/mutate.mjs` (the brief's five: σ without K,
   no certificate check, a certificate without the proxy key, a challenge without the public key, a
   proxy key derived from the original's secret; then the directory check, the tags, the message space,
   the validity window, s ≥ q, the subgroup check, the WBZD term, the MUO key, both §4.1d bites, the
   chameleon collision, the judge, fixed blocks, KR extraction, congruence (1), an accessibility
   bite, and four from the review: the then-and-now check run on the wrong date, the lifecycle terms, the
-  adaptations note and the accountability row dropped) and 13 in `mutations/check-student-challenge.mjs`. Evidence: `mutations/observed.json`,
+  adaptations note and the accountability row dropped; and ten for revocation: a record counted unverified, the record's date or the proxy's date unsigned, a record revoking any certificate, the revocation day off by one, question 1 asked on Victor's date, the time-stamp's date ignored or its signature unchecked, the backdating limitation dropped, the control's name lost) and 13 in `mutations/check-student-challenge.mjs`. Evidence: `mutations/observed.json`,
   `docs/evidence/student-challenge-mutations.json`.
 
 ## Exact encodings
@@ -143,6 +150,9 @@ npm run test:student-mutations
 - ω = lp(prefix) ‖ u32(notBefore) ‖ u32(notAfter), dates as YYYYMMDD.
 - BPW: standard 0x03 ‖ M; certificate 0x00 ‖ lp(j) ‖ lp(pk_j) ‖ lp(ω); proxy 0x01 ‖ lp(pk_i) ‖ lp(M).
   Naive: j ‖ pk_j ‖ ω (length-prefixed) and M, untagged.
+- Revocation (lab adaptation): certificate id = SHA-256(certificate payload ‖ R ‖ s); record 0x02 ‖
+  lp(id) ‖ u32(revokedOn), signed by the original; dated proxy signature on 0x01 ‖ lp(pk_i) ‖ lp(M) ‖
+  u32(claimedOn); time-stamp on lp("time-stamp") ‖ lp(SHA-256(dated payload ‖ R ‖ s)) ‖ u32(time).
 - AdM chameleon hash: e = H("adm-ch", m, ρ as 32 bytes); CH = ρ − (y^e·g^δ mod p) mod q; block input
   m = lp(ID) ‖ u32(i) ‖ text. KR: CH = g^H("kr-ch", m)·y^r mod p.
 - Sanitizable payload: lp("sanitizable") ‖ lp(ID) ‖ u32(t) ‖ lp(pk_sanit) ‖ per block lp(0x01 ‖ CH) or
@@ -160,6 +170,14 @@ The full table — claim, execution mode, evidence, source, interpretation limit
 Evidence fixture (exhibit 04): Bob's MUO proxy signature and one Alice made by recomputing σ both
 pass every check under the same y′ — **VALID — AND UNATTRIBUTABLE** — and the claims suite re-verifies
 both outside the page. Beside it, Alice's attempt under delegation by certificate is rejected.
+
+A second, scoped to exhibit 05's revocation:
+
+> Every check is green, yet Bob signed after Alice revoked him. The date in a proxy signature is the proxy’s own claim, signed with his own key. Without a trusted time-stamp on the signature, a revoked proxy can backdate, and the historical check cannot tell.
+
+Evidence fixture (exhibit 05, "backdated"): Alice revokes from 2027-01-20; Bob signs on 2027-01-22
+and writes 2027-01-15. Question 1 passes all six checks; question 2 (2027-01-25) refuses it. With a
+trusted time-stamp required, question 1 is asked about the stamp's date, 2027-01-22, and fails.
 
 The review of 2027-01-01 and what changed: [docs/review-2027-01-01.md](docs/review-2027-01-01.md).
 
@@ -181,7 +199,7 @@ second.
 ## Non-goals
 
 Threshold proxy signatures (marked `[extension] point` in the certificate step), proxy blind and proxy
-ring signatures, pairing-based schemes, revocation (stated on the page as out of scope), trusted timestamps, and redactable signatures (described, not computed).
+ring signatures, pairing-based schemes, online status checking (OCSP) and revocation lists that reach Victor late, the time-stamp authority's own key being compromised, and redactable signatures (described, not computed).
 
 ## Further Reading
 
@@ -194,6 +212,8 @@ The research papers and specifications behind this lab: where each construction 
 - **Proxy signatures.** Masahiro Mambo, Keisuke Usuda and Eiji Okamoto, “Proxy Signatures for Delegating Signing Operation,” ACM CCS 1996, pp. 48–57. [doi:10.1145/238168.238185](https://doi.org/10.1145/238168.238185). Partial delegation: Section 3.1, the Basic Protocol: σ = s + k·K from the original’s secret s, checked by the proxy with congruence (1), g^σ = v·K^K, and verified under v′ = v·K^K. Section 2 classifies full delegation, partial delegation and delegation by warrant. The flaw: Section 2, condition (i): besides the original signer, only the designated proxy can create a proxy signature — the paper itself leaves the original able to sign as the proxy. The properties: Section 2 lists the original conditions: unforgeability, verifiability, distinguishability, identifiability and undeniability. Challenge: The first exercise: the original signer recomputes the proxy key it issued.
 - **The warrant patch, broken.** Guilin Wang, Feng Bao, Jianying Zhou and Robert H. Deng, “Security Analysis of Some Proxy Signatures,” ICISC 2003, LNCS 2971, 2004, pp. 305–319. [doi:10.1007/978-3-540-24691-6_23](https://doi.org/10.1007/978-3-540-24691-6_23). The flaw: Section 3.1 reviews the Schnorr-based Lee–Kim–Kim scheme, with a signed warrant and the proxy’s own key, and gives the original signer’s forgery this exhibit runs: rA = yB^-1·g^c. The properties: Section 1 restates them as requirements R1 to R5, strong unforgeability and prevention of misuse included, and shows four schemes of the time miss them. Challenge: The second exercise: the original signer cancels the proxy’s own key in the verification key with a chosen commitment.
 - **Delegation by certificate, done right.** Alexandra Boldyreva, Adriana Palacio and Bogdan Warinschi, “Secure Proxy Signature Schemes for Delegation of Signing Rights,” Journal of Cryptology 25(1), 2012, pp. 57–115 (sections cited from the ePrint version 2003/096). [doi:10.1007/s00145-010-9082-x](https://doi.org/10.1007/s00145-010-9082-x). Delegation by certificate: Section 4, Construction 4.1: delegation by certificate with the tags 11, 00 and 01 and the designator’s key inside the proxy signature, and the naive version’s two attacks this exhibit shows broken. Theorem 4.2: secure whenever the underlying signature is. The properties: Section 3.2, Definition 3.2: the security notion the table’s rows are measured against — a proxy signature on behalf of an original signer who never designated that proxy for that message is a forgery. Challenge: The last two exercises: the naive certificate scheme, where an ordinary signature passes as a proxy signature, and the tagged construction of their section 4, where it does not.
+- **Revocation lists.** D. Cooper, S. Santesson, S. Farrell, S. Boeyen, R. Housley and W. Polk, “Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile,” RFC 5280, May 2008. [doi:10.17487/RFC5280](https://doi.org/10.17487/RFC5280). Delegation by certificate: Section 3.3: a certificate revocation list is signed by its issuer and may be passed on through untrusted servers, each revoked certificate named by its serial number; section 5.1.2.6 gives each entry the date the revocation occurred. The revocation records here follow that shape, with a hash of the certificate in place of a serial number.
+- **Trusted time-stamps.** C. Adams, P. Cain, D. Pinkas and R. Zuccherato, “Internet X.509 Public Key Infrastructure Time-Stamp Protocol (TSP),” RFC 3161, August 2001. [doi:10.17487/RFC3161](https://doi.org/10.17487/RFC3161). Delegation by certificate: Section 1: a time-stamp shows that a datum existed before a given time, which can show that a signature was applied before its certificate was revoked — the check that stops the backdating shown here.
 - **Sanitizable signatures.** Giuseppe Ateniese, Daniel H. Chou, Breno de Medeiros and Gene Tsudik, “Sanitizable Signatures,” ESORICS 2005, LNCS 3679, pp. 159–177. [doi:10.1007/11555827_10](https://doi.org/10.1007/11555827_10). Sanitizable signatures: Section 3 defines immutability, privacy, accountability and weak and strong transparency; section 4.2 is the construction this exhibit runs, a chameleon hash on each mutable block; section 4.3 explains why the Krawczyk–Rabin hash exposes the sanitizer’s key.
 - **A chameleon hash that keeps its key.** Giuseppe Ateniese and Breno de Medeiros, “On the Key Exposure Problem in Chameleon Hashes,” SCN 2004, LNCS 3352, 2005, pp. 165–179. [doi:10.1007/978-3-540-30598-9_12](https://doi.org/10.1007/978-3-540-30598-9_12). Sanitizable signatures: Section 4: the twin Nyberg–Rueppel chameleon hash this exhibit uses, r − (y^e·g^s mod p) mod q, and its collision algorithm, which never reveals the trapdoor.
 - **Chameleon hashes.** Hugo Krawczyk and Tal Rabin, “Chameleon Hashing and Signatures,” Cryptology ePrint Archive, Report 1998/010. [eprint.iacr.org/1998/010](https://eprint.iacr.org/1998/010). Sanitizable signatures: Chameleon hashing introduced: g^m·y^r, whose trapdoor holder finds collisions — and whose collisions give away the trapdoor, as the last panel of this exhibit computes.

@@ -5,6 +5,7 @@
 import * as muo from '../proxy/muo';
 import * as lkk from '../proxy/lkk';
 import * as cert from '../proxy/cert';
+import * as rev from '../proxy/revocation';
 import { gExp, scalarFrom } from '../group/group';
 import { sign, type Signature } from '../group/schnorr';
 import type { Warrant } from '../proxy/warrant';
@@ -75,6 +76,17 @@ export class ProxySigner {
   certSign(message: string, mode: cert.CertMode): cert.CertProxySignature | null {
     if (!this.#cert) throw new Error('No accepted certificate.');
     return cert.proxySign(this.#x, this.#cert.pki, this.name, this.y, this.#cert.w, this.#cert.cert, message, mode, this.#random);
+  }
+
+  /**
+   * A dated proxy signature: the date is whatever the proxy writes. Nothing stops a proxy that has
+   * been revoked from writing an earlier one; only a trusted time-stamp can contradict it.
+   */
+  certSignDated(message: string, claimedOn: number): rev.DatedProxySignature | null {
+    if (!this.#cert) throw new Error('No accepted certificate.');
+    if (!message.startsWith(this.#cert.w.prefix)) return null;
+    const sig = sign(this.#x, rev.datedPayload(this.#cert.pki, message, claimedOn), this.#random);
+    return { j: this.name, warrant: this.#cert.w, pk: this.y, cert: this.#cert.cert, sig, claimedOn };
   }
 
   /** A raw proxy-signing step with its own key, ignoring ω: what a proxy that disregards ⊥, or a thief with this key, would do. */

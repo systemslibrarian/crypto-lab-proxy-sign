@@ -40,6 +40,22 @@
     "note": "Delegation by certificate: Section 4, Construction 4.1: delegation by certificate with the tags 11, 00 and 01 and the designator’s key inside the proxy signature, and the naive version’s two attacks this exhibit shows broken. Theorem 4.2: secure whenever the underlying signature is. The properties: Section 3.2, Definition 3.2: the security notion the table’s rows are measured against — a proxy signature on behalf of an original signer who never designated that proxy for that message is a forgery. Challenge: The last two exercises: the naive certificate scheme, where an ordinary signature passes as a proxy signature, and the tagged construction of their section 4, where it does not."
   },
   {
+    "label": "Revocation lists",
+    "citation": "D. Cooper, S. Santesson, S. Farrell, S. Boeyen, R. Housley and W. Polk, “Internet X.509 Public Key Infrastructure Certificate and Certificate Revocation List (CRL) Profile,” RFC 5280, May 2008.",
+    "doi": "10.17487/RFC5280",
+    "catalogId": null,
+    "checkedUtc": "2027-01-01",
+    "note": "Delegation by certificate: Section 3.3: a certificate revocation list is signed by its issuer and may be passed on through untrusted servers, each revoked certificate named by its serial number; section 5.1.2.6 gives each entry the date the revocation occurred. The revocation records here follow that shape, with a hash of the certificate in place of a serial number."
+  },
+  {
+    "label": "Trusted time-stamps",
+    "citation": "C. Adams, P. Cain, D. Pinkas and R. Zuccherato, “Internet X.509 Public Key Infrastructure Time-Stamp Protocol (TSP),” RFC 3161, August 2001.",
+    "doi": "10.17487/RFC3161",
+    "catalogId": null,
+    "checkedUtc": "2027-01-01",
+    "note": "Delegation by certificate: Section 1: a time-stamp shows that a datum existed before a given time, which can show that a signature was applied before its certificate was revoked — the check that stops the backdating shown here."
+  },
+  {
     "label": "Sanitizable signatures",
     "citation": "Giuseppe Ateniese, Daniel H. Chou, Breno de Medeiros and Gene Tsudik, “Sanitizable Signatures,” ESORICS 2005, LNCS 3679, pp. 159–177.",
     "doi": "10.1007/11555827_10",
