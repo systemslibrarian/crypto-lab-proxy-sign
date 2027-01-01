@@ -39,7 +39,14 @@ export function renderCertPanel(root: HTMLElement): void {
         flowItem('Victor', 'Victor', `Victor checks the certificate under Alice’s key, that pk is registered to Bob, the proxy signature under pk, and that M is in ω on ${fmtDate(r.today)}.`, []),
       ),
       v ? checkList('ce-checks', v.checks, 'Victor’s checks on the proxy signature') : h('p', {}, 'No signature was produced.'),
-      v && v.ok ? verdict('pass', 'VALID PROXY SIGNATURE — by Bob, on Alice’s behalf, inside the warrant.') : verdict('fail', `REJECTED — ${v?.reason ?? 'no signature'}. ${EXPECT_FAIL[r.caseId]}`),
+      v && v.ok ? verdict('pass', `VALID PROXY SIGNATURE — made with the key Alice certified for Bob, on her behalf, inside the warrant on ${fmtDate(r.today)}.`) : verdict('fail', `REJECTED — ${v?.reason ?? 'no signature'}. ${EXPECT_FAIL[r.caseId]}`),
+      r.today !== r.signedOn && r.atSigning
+        ? h('div', { class: 'fixture-card', id: 'ce-historical', 'data-at-signing': r.atSigning.ok ? 'valid' : 'rejected', 'data-now': v?.ok ? 'valid' : 'rejected' },
+            h('h3', {}, 'Then and now: two different questions'),
+            h('p', {}, `The same signature, with the same checks run as of ${fmtDate(r.signedOn)}, the day Bob signed: `, h('strong', {}, r.atSigning.ok ? 'every check passes' : `it fails too (${r.atSigning.reason})`), `. Run as of ${fmtDate(r.today)}: `, h('strong', {}, v?.ok ? 'every check passes' : 'rejected'), '.'),
+            h('p', {}, '“Was Bob authorised when he signed?” and “Is Bob authorised now?” are separate policy questions. The signature carries no date, so Victor can answer the first only with a trusted timestamp; this verifier answers the second, with its own clock.'),
+          )
+        : '',
       h('h3', {}, 'Alice tries to sign in Bob’s name'),
       h('p', {}, `The order: “${ALICE_MESSAGE}”. Alice uses every secret she holds — only her own x.`),
       ...r.aliceAttempts.map((a, i) => h('div', { class: 'attempt' }, h('p', {}, `Attempt ${i + 1}: Alice ${a.label}.`), checkList(`ce-attempt-${i}`, a.verdict.checks, `Victor’s checks on attempt ${i + 1}`))),
@@ -53,7 +60,7 @@ export function renderCertPanel(root: HTMLElement): void {
       rawData('ce-raw', 'This run as data', {
         mode, case: r.caseId, today: r.today, message: r.message, aliceY: hx(r.aliceY), bobPk: hx(r.bobPk),
         proxySignature: r.ps ? { j: r.ps.j, warrant: r.ps.warrant, pk: hx(r.ps.pk), certR: hx(r.ps.cert.R), certS: hx(r.ps.cert.s), R: hx(r.ps.sig.R), s: hx(r.ps.sig.s) } : null,
-        valid: v?.ok ?? false, reason: v?.reason ?? '',
+        valid: v?.ok ?? false, reason: v?.reason ?? '', signedOn: r.signedOn, atSigning: r.atSigning ? { ok: r.atSigning.ok, reason: r.atSigning.reason } : null,
         aliceAttempts: r.aliceAttempts.map((a) => ({ label: a.label, ok: a.verdict.ok, reason: a.verdict.reason })),
         standardAsProxy: r.standardAsProxy.ok,
       }),
@@ -76,6 +83,16 @@ export function renderCertPanel(root: HTMLElement): void {
       control('ce-mode', 'The scheme', selectWrap(modeSel), 'The naive scheme is shown only to break it.'),
     ),
     out,
+    h('div', { class: 'callout callout-info', id: 'ce-lifecycle' },
+      h('p', {}, h('strong', {}, 'Lifecycle terms, as this verifier uses them')),
+      h('dl', { class: 'terms' },
+        h('dt', {}, 'Registered key'), h('dd', {}, 'Any key the directory lists under Bob’s name — here his current key and an old laptop key. Registration says whose key it is, not that it may sign for Alice.'),
+        h('dt', {}, 'Currently authorised key'), h('dd', {}, 'The one key Alice’s certificate names, inside the warrant’s window on the day Victor checks.'),
+        h('dt', {}, 'Expiration'), h('dd', {}, `The warrant’s window ends on ${fmtDate(WARRANT.notAfter)}; after that the certificate authorises nothing, checked against Victor’s clock.`),
+        h('dt', {}, 'Revocation — out of scope'), h('dd', {}, 'Withdrawing the certificate before it expires would need a revocation list or status service that Victor consults. None is built here: this verifier accepts a certificate until its window ends.'),
+        h('dt', {}, 'What a valid signature shows'), h('dd', {}, 'That someone holding the certified key signed a message inside ω, and that the window covers Victor’s date. Not that the key was never stolen or shared, nor that Alice still wants Bob to act for her.'),
+      ),
+    ),
     note('info', 'The warrant’s validity window is this lab’s addition: BPW’s ω is a message space only. The directory check — that pk is a key registered to Bob — makes explicit the public-key infrastructure BPW assume; without it, Alice could certify her own key under Bob’s name.'),
     note('caveat', h('span', {}, 'Not built here: threshold proxy signatures, where a group of proxies must cooperate ('), h('code', {}, '[extension] point'), ' in the certificate step — one certificate per member key). Proxy blind and proxy ring signatures and pairing-based schemes are also out of scope.'),
     threatModel({
@@ -83,7 +100,7 @@ export function renderCertPanel(root: HTMLElement): void {
       access: 'Alice: her own secret key and Bob’s ordinary signatures on documents of his. Mallory: Bob’s certificate and an old key registered to Bob.',
       trusted: `The directory of public keys, and Victor’s clock for the validity window (${fmtDate(WARRANT.notBefore)} to ${fmtDate(WARRANT.notAfter)}).`,
       success: `A signature that Victor accepts as ${NAMES.proxy}’s proxy signature, which ${NAMES.proxy} did not make with his certified key.`,
-      notShown: 'Revocation before the warrant expires, and a proxy who leaks his own key.',
+      notShown: 'Revocation before the warrant expires (out of scope: no revocation list is built), trusted timestamps, and a proxy who leaks his own key.',
     }),
   );
   render();

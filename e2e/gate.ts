@@ -682,7 +682,10 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await openTab(page, /By certificate/, '#panel-cert');
   await expect(page.locator('#ce-out .verdict[data-verdict="valid"]')).toHaveCount(1);
   await scanAt('Certificate: an honest proxy signature');
-  for (const c of ['expired', 'outside', 'malformed', 'old-key']) {
+  await page.locator('#ce-case').selectOption('expired');
+  await expect(page.locator('#ce-historical[data-at-signing="valid"]')).toHaveCount(1);
+  await scanAt('Certificate: expired — then and now');
+  for (const c of ['outside', 'malformed', 'old-key']) {
     await page.locator('#ce-case').selectOption(c);
     await expect(page.locator('#ce-out .verdict[data-verdict="rejected"]')).toHaveCount(1);
   }

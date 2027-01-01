@@ -645,3 +645,10 @@ fieldset.controls legend { padding: 0 .4rem; font-weight: 600; }
 #pr-table td { white-space: nowrap; }
 .row-changed { font-weight: 700; }
 .msg-input { max-width: 40rem; }
+
+/* Review 2027-01-01, P1: lifecycle terms. */
+.terms { display: grid; grid-template-columns: minmax(9rem, max-content) 1fr; gap: 0.25rem 0.9rem; margin: 0.4rem 0 0; }
+.terms dt { font-weight: 700; color: var(--text); }
+.terms dd { margin: 0; }
+#ce-lifecycle > p { margin: 0; }
+@media (max-width: 560px) { .terms { grid-template-columns: 1fr; } .terms dd { margin-bottom: 0.4rem; } }

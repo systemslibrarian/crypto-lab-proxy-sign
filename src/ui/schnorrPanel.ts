@@ -52,7 +52,8 @@ export function renderSchnorrPanel(root: HTMLElement): void {
     ),
     h('div', { class: 'action-row' }, run),
     out,
-    note('info', 'The group is the 256-bit prime-order subgroup of Z_p^* from RFC 5114 section 2.3 (p has 2048 bits). Values are shortened to their first ten and last six hex digits; the raw data has them in full. The challenge hashes the public key as well as R and the message (key-prefixed Schnorr).'),
+    Object.assign(note('caveat', h('strong', {}, 'Lab adaptations, not the source papers verbatim. '), 'The group is the 256-bit prime-order subgroup of Z_p^* from RFC 5114 section 2.3 (p has 2048 bits; IKEv2 group 24). RFC 8247 section 2.4 says group 24 SHOULD NOT be used, because the seeds that generated it were never published — it is here because RFC 5114 prints test data for it, not as a recommendation. The challenge hashes the public key as well as R and the message (key-prefixed Schnorr, as in EdDSA); MUO work in all of Z_p^* mod p − 1, and BPW’s Schnorr hashes only the message and R. Every scheme after this one runs over these two choices.'), { id: 'sc-adaptations' }),
+    note('info', 'Values are shortened to their first ten and last six hex digits; the raw data has them in full.'),
     threatModel({
       attacker: 'Anyone without x, choosing which message the verifier is shown.',
       access: 'The public key and one signature.',

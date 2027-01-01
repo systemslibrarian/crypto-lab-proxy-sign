@@ -32,7 +32,9 @@ software — a teaching demo.**
 
 1. **Why delegate** — plain language: three parties, what each holds, what the lab will show.
 2. **Plain Schnorr** — key generation, signing and verification, both sides of g^s = R·Y^e computed;
-   change the checked message and watch it fail. (Nonce attacks: see Schnorr Forge.)
+   change the checked message and watch it fail. (Nonce attacks: see Schnorr Forge.) A visible note
+   labels the group (RFC 5114 §2.3, IKEv2 group 24, which RFC 8247 §2.4 says SHOULD NOT be used) and
+   the key-prefixed challenge as lab adaptations, not the source papers verbatim.
 3. **Partial delegation (MUO 1996)** — Alice derives (σ, K), Bob checks congruence (1) g^σ = y·K^K,
    signs with σ, and Victor verifies under y′ = y·K^K — and not under y alone.
 4. **The flaw** — Alice recomputes σ and signs: **VALID — AND UNATTRIBUTABLE** (the negative-claim
@@ -41,11 +43,16 @@ software — a teaching demo.**
 5. **Delegation by certificate (BPW)** — the certificate 00‖j‖pk_j‖ω, the proxy signature on
    01‖pk_A‖M with Bob's own key; edge cases (expired warrant, message outside ω, s ≥ q, a thief with
    Bob's old registered key), Alice's attempts, and the naive scheme (marked broken) where Bob's
-   ordinary signature becomes a proxy signature.
+   ordinary signature becomes a proxy signature. Lifecycle terms are defined on the page — registered
+   key, currently authorised key, expiration, and revocation (out of scope: no revocation list) — and
+   the expired case shows the same signature passing every check as of the day Bob signed and failing
+   as of Victor's date: "authorised when he signed?" and "authorised now?" are separate questions.
 6. **Properties** — four schemes × five properties, every cell measured by running the scheme.
 7. **Sanitizable signatures** — the signer marks mutable blocks; the sanitizer changes one with its
    chameleon-hash trapdoor and the signature still verifies; a fixed block cannot change; a judge
    names the sanitizer; and the Krawczyk–Rabin hash is shown handing the signer the sanitizer's key.
+   A comparison table sets it beside proxy signatures: signing new messages versus editing specified
+   blocks of one signed document, what stays fixed, and accountability as its own row.
 8. **Challenge** — `def forge(oracle) -> dict:` in Python: play Alice and sign in Bob's name.
 
 ## When to Use It
@@ -96,11 +103,11 @@ npm run test:student-mutations
 
 ## Build & Verify
 
-- **Unit tests (Vitest): 46 tests in 7 files** — RFC 5114 A.3 known answers; SHA-256 against
+- **Unit tests (Vitest): 47 tests in 7 files** — RFC 5114 A.3 known answers; SHA-256 against
   node:crypto up to five blocks; hash-to-scalar, Schnorr, MUO, LKK and WBZD, BPW payloads and
   signatures, AdM and KR chameleon hashes against vectors derived by an independent Python script;
   acceptance checks A (100 seeded delegations), B and C; every fail-closed path by name; invariant 2;
-  the Challenge game, its fail-closed paths and its shared fixtures; randomness; the reading list.
+  the expired signature as of its signing day and of Victor's date (review P1); the Challenge game, its fail-closed paths and its shared fixtures; randomness; the reading list.
 - **Known-answer sources:** none of the proxy or sanitizable-signature papers prints a test value
   (recorded paper by paper in [docs/kat-sources.md](docs/kat-sources.md)); RFC 5114's Appendix A.3
   does. Other vectors come from `scripts/derive_kats.py` (`src/kat/derived-vectors.json`).
@@ -108,19 +115,20 @@ npm run test:student-mutations
   views, answers and verdicts, the worked program, control and starter, limits and sticky failure, an
   oracle with six methods and nothing else in a separate process, async programs, the 4-second limit
   and the `run_game.py` command. Passes on Python 3.13 and 3.14.
-- **Claims suite (Playwright): 22 tests** — seven displayed-claim tests that re-derive the page from the
+- **Claims suite (Playwright): 25 tests** — ten displayed-claim tests that re-derive the page from the
   JSON each exhibit publishes with BigInt and node:crypto written in the test (Schnorr, MUO, the
   negative-claim fixture, LKK, certificates and every edge case, the property table against the
-  papers, sanitizable signatures and the KR trapdoor), the reading section, and 14 Challenge tests.
+  papers, sanitizable signatures and the KR trapdoor, and the three review checks of 2027-01-01: the lifecycle terms and the expired signature re-verified on both dates, the lab-adaptations and RFC 8247 notes, and the two-kinds-of-delegation table), the reading section, and 14 Challenge tests.
 - **Accessibility gate: 4 full-drive tests** — axe-core WCAG 2.1 A/AA plus arithmetic and non-text
   contrast, reflow at 380px, scroll-region and focus oracles over every driven state, dark and light.
 - **Maintenance controls: 12 tests**, plus 2 publish-request and 6 runner-pin tests.
-- **Mutation ledgers: 34 of 34 killed** — 21 in `scripts/mutate.mjs` (the brief's five: σ without K,
+- **Mutation ledgers: 38 of 38 killed** — 25 in `scripts/mutate.mjs` (the brief's five: σ without K,
   no certificate check, a certificate without the proxy key, a challenge without the public key, a
   proxy key derived from the original's secret; then the directory check, the tags, the message space,
   the validity window, s ≥ q, the subgroup check, the WBZD term, the MUO key, both §4.1d bites, the
-  chameleon collision, the judge, fixed blocks, KR extraction, congruence (1) and an accessibility
-  bite) and 13 in `mutations/check-student-challenge.mjs`. Evidence: `mutations/observed.json`,
+  chameleon collision, the judge, fixed blocks, KR extraction, congruence (1), an accessibility
+  bite, and four from the review: the then-and-now check run on the wrong date, the lifecycle terms, the
+  adaptations note and the accountability row dropped) and 13 in `mutations/check-student-challenge.mjs`. Evidence: `mutations/observed.json`,
   `docs/evidence/student-challenge-mutations.json`.
 
 ## Exact encodings
@@ -153,6 +161,8 @@ Evidence fixture (exhibit 04): Bob's MUO proxy signature and one Alice made by r
 pass every check under the same y′ — **VALID — AND UNATTRIBUTABLE** — and the claims suite re-verifies
 both outside the page. Beside it, Alice's attempt under delegation by certificate is rejected.
 
+The review of 2027-01-01 and what changed: [docs/review-2027-01-01.md](docs/review-2027-01-01.md).
+
 ## Notes on the brief
 
 The brief is in [docs/brief.md](docs/brief.md); decisions in [docs/decisions.md](docs/decisions.md);
@@ -171,7 +181,7 @@ second.
 ## Non-goals
 
 Threshold proxy signatures (marked `[extension] point` in the certificate step), proxy blind and proxy
-ring signatures, pairing-based schemes, revocation, and redactable signatures (described, not computed).
+ring signatures, pairing-based schemes, revocation (stated on the page as out of scope), trusted timestamps, and redactable signatures (described, not computed).
 
 ## Further Reading
 

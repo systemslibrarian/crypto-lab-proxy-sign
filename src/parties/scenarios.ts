@@ -139,6 +139,10 @@ export interface CertRun {
   readonly caseId: CertCase;
   readonly ps: cert.CertProxySignature | null;
   readonly verdict: Verdict | null;
+  /** The day Bob signed. The signature carries no date; a verifier could learn it only from a trusted timestamp. */
+  readonly signedOn: number;
+  /** The same checks run as of `signedOn` (review P1): was Bob authorised when he signed, as against now? */
+  readonly atSigning: Verdict | null;
   readonly aliceAttempts: { label: string; verdict: Verdict }[];
   /** BPW's first naive-implementation attack: Bob's STANDARD signature presented as a proxy signature. */
   readonly standardAsProxy: Verdict;
@@ -162,6 +166,8 @@ export function certRun(caseId: CertCase, mode: cert.CertMode, random: RandomByt
   return {
     aliceY: s.alice.y, bobPk: s.bob.y, mode, today, message, caseId, ps,
     verdict: ps ? cert.verifyProxy(s.alice.y, message, ps, today, s.directory, mode) : null,
+    signedOn: TODAY,
+    atSigning: ps ? cert.verifyProxy(s.alice.y, message, ps, TODAY, s.directory, mode) : null,
     aliceAttempts: s.alice.certAttempts(NAMES.proxy, s.bob.y, WARRANT, ALICE_MESSAGE, mode).map((a) => ({ label: a.label, verdict: cert.verifyProxy(s.alice.y, ALICE_MESSAGE, a.ps, TODAY, s.directory, mode) })),
     standardAsProxy,
   };

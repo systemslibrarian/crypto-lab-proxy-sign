@@ -82,3 +82,8 @@ Recorded here instead of stopping to ask; each can be revisited by the owner.
     with IACR).
 15. **Not done here:** the GitHub "About" line (the proxy refuses repository-settings writes) and the
     catalog card and port registration (the hub session's steps).
+16. **Outside review, 2027-01-01** (recorded in full in `docs/review-2027-01-01.md`). Revocation stays
+    out of scope and is now said so on the page. No revocation list or trusted timestamp was added (the
+    review asked for no new protocols). The expired case instead shows the same signature passing as of
+    the day Bob signed and failing as of Victor's date. The RFC 8247 warning from item 2 and the
+    key-prefixed hash from item 4 now appear on the page as lab adaptations.

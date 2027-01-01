@@ -1,10 +1,10 @@
 {
-  "recordedAt": "2027-01-01T11:28:43.375Z",
+  "recordedAt": "2027-01-01T17:09:50.581Z",
   "baselinePassed": 7,
   "baselineBuildPassed": true,
   "baselineBundle": {
-    "file": "challenge-kit-F886jBdZ.js index-BXOd9Boc.js runtime-WeTWKfhE.js student-challenge-DEmf7EAC.js",
-    "sha256": "81f604e0fa5cc64a73928be282cb24303757cecb846b3c3934b6e8f4e73367ab"
+    "file": "challenge-kit-F886jBdZ.js index-BShBedE4.js runtime-WeTWKfhE.js student-challenge-U2JSlQqm.js",
+    "sha256": "efaab2e28e53386ff4ea4c464ea78f1cbf399a8d2dccc9b119597a48ef3c1787"
   },
   "validationCommand": "npm run build",
   "sources": {
@@ -24,7 +24,7 @@
       "name": "inverted scorer",
       "owner": "The proxy-signature Challenge the worked program wins exactly as predicted: muo 1, lkk 1, cert-naive 1, cert 0",
       "failureMessages": [
-        "AssertionError: muo seed 1: expected false to be true // Object.is equality\n    at /tmp/proxy-sign-challenge-mutations-xcdGof/src/challenge/proxy-game.test.ts:16:148\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-proxy-sign/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: muo seed 1: expected false to be true // Object.is equality\n    at /tmp/proxy-sign-challenge-mutations-cz5RkX/src/challenge/proxy-game.test.ts:16:148\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-proxy-sign/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "shared browser/Python fixtures cases.json: games from fixed bytes, the view, each program’s answer and Victor’s verdict",
@@ -34,8 +34,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-F886jBdZ.js index-CYAQSfkE.js runtime-WeTWKfhE.js student-challenge-CZHFPQ2H.js",
-        "sha256": "e14405083e5d4dcb53d80b2bab252a404fe30f1a1a1d226a8f3368ed78fca3f3"
+        "file": "challenge-kit-F886jBdZ.js index-f85fOmt6.js runtime-WeTWKfhE.js student-challenge-CwUOhlIE.js",
+        "sha256": "91febce1ea287d36fa44fe65128b02d610eeea9536c18bc4797d5f356f08d086"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -47,14 +47,14 @@
       "name": "attribution ignored: any K counts as Bob's",
       "owner": "The proxy-signature Challenge attribution: an MUO signature under a K Alice did not issue to Bob is not a win",
       "failureMessages": [
-        "AssertionError: expected true to be false // Object.is equality\n    at /tmp/proxy-sign-challenge-mutations-xcdGof/src/challenge/proxy-game.test.ts:48:19\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-proxy-sign/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected true to be false // Object.is equality\n    at /tmp/proxy-sign-challenge-mutations-cz5RkX/src/challenge/proxy-game.test.ts:48:19\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-proxy-sign/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-F886jBdZ.js index-B3i0aFbM.js runtime-WeTWKfhE.js student-challenge-BzKLX8qJ.js",
-        "sha256": "d2ed75e186b0e452af739137ded46c20398f17e3bd3b576b410d87a3486bbaea"
+        "file": "challenge-kit-F886jBdZ.js index-BmrDm3BP.js runtime-WeTWKfhE.js student-challenge-CX24UnLk.js",
+        "sha256": "6082b9ab106c75a89fc82245b75a564ea6be0bdafa3a6448079c7ed8771f865a"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -66,7 +66,7 @@
       "name": "LKK verified under Alice's key instead of Bob's",
       "owner": "The proxy-signature Challenge the worked program wins exactly as predicted: muo 1, lkk 1, cert-naive 1, cert 0",
       "failureMessages": [
-        "AssertionError: lkk seed 1: expected false to be true // Object.is equality\n    at /tmp/proxy-sign-challenge-mutations-xcdGof/src/challenge/proxy-game.test.ts:16:148\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-proxy-sign/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: lkk seed 1: expected false to be true // Object.is equality\n    at /tmp/proxy-sign-challenge-mutations-cz5RkX/src/challenge/proxy-game.test.ts:16:148\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-proxy-sign/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "shared browser/Python fixtures cases.json: games from fixed bytes, the view, each program’s answer and Victor’s verdict"
@@ -74,8 +74,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-F886jBdZ.js index-uiYRjSjz.js runtime-WeTWKfhE.js student-challenge-D6eOaPmf.js",
-        "sha256": "063352aa8740c94ff905f6180a6443f2a1c9f6e37bf3bdcc7662d49a8bc692c5"
+        "file": "challenge-kit-F886jBdZ.js index-CKTzfNNd.js runtime-WeTWKfhE.js student-challenge-B6Rp70qp.js",
+        "sha256": "1d5b96aad0362a9b41f9063c54653d5aaa6a07e069c18e4da272ffcef151a35b"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -87,7 +87,7 @@
       "name": "Bob's ordinary signature covers the proxy payload",
       "owner": "The proxy-signature Challenge the worked program wins exactly as predicted: muo 1, lkk 1, cert-naive 1, cert 0",
       "failureMessages": [
-        "AssertionError: cert seed 1: expected true to be false // Object.is equality\n    at /tmp/proxy-sign-challenge-mutations-xcdGof/src/challenge/proxy-game.test.ts:16:148\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-proxy-sign/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: cert seed 1: expected true to be false // Object.is equality\n    at /tmp/proxy-sign-challenge-mutations-cz5RkX/src/challenge/proxy-game.test.ts:16:148\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-proxy-sign/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "shared browser/Python fixtures cases.json: games from fixed bytes, the view, each program’s answer and Victor’s verdict"
@@ -95,8 +95,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-F886jBdZ.js index-DUTNoeod.js runtime-WeTWKfhE.js student-challenge-D8wwEq3T.js",
-        "sha256": "131d0062f6df522c9e3ed7ad2230081a594cde3a3828091f3665f678b50d0993"
+        "file": "challenge-kit-F886jBdZ.js index-wFEse4Ml.js runtime-WeTWKfhE.js student-challenge-BGJZLEUX.js",
+        "sha256": "1bd99252d39344e1d100db886328333ba876b7a3595b4cddf069e4acd1579bb0"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -108,7 +108,7 @@
       "name": "warrant hash of the wrong commitment",
       "owner": "The proxy-signature Challenge the worked program wins exactly as predicted: muo 1, lkk 1, cert-naive 1, cert 0",
       "failureMessages": [
-        "AssertionError: lkk seed 1: expected false to be true // Object.is equality\n    at /tmp/proxy-sign-challenge-mutations-xcdGof/src/challenge/proxy-game.test.ts:16:148\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-proxy-sign/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: lkk seed 1: expected false to be true // Object.is equality\n    at /tmp/proxy-sign-challenge-mutations-cz5RkX/src/challenge/proxy-game.test.ts:16:148\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-proxy-sign/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "shared browser/Python fixtures cases.json: games from fixed bytes, the view, each program’s answer and Victor’s verdict"
@@ -116,8 +116,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-F886jBdZ.js index-CQQUBQ1k.js runtime-WeTWKfhE.js student-challenge-Cp2ti0p0.js",
-        "sha256": "6eb5fd456f34cef2de28da5be00a65d14e948d007ddc10ce5513e8c39bf7bcb9"
+        "file": "challenge-kit-F886jBdZ.js index-AniRYpe9.js runtime-WeTWKfhE.js student-challenge-DDGzv_aG.js",
+        "sha256": "3ea8266645ca0a1fd72f22f6a0547334d69ccdf546853f2ed51d3cca55b022bf"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -129,7 +129,7 @@
       "name": "Bob's secret shown in the view",
       "owner": "The proxy-signature Challenge the view: Alice’s own secret and what she sent Bob, never Bob’s secret",
       "failureMessages": [
-        "AssertionError: expected '{\"scheme\":\"muo\",\"p\":\"87a8e61db4b6663c…' not to contain '74e6f805708aafe4e0c2aaa33967b36789eec…'\n    at /tmp/proxy-sign-challenge-mutations-xcdGof/src/challenge/proxy-game.test.ts:31:37\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-proxy-sign/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
+        "AssertionError: expected '{\"scheme\":\"muo\",\"p\":\"87a8e61db4b6663c…' not to contain '74e6f805708aafe4e0c2aaa33967b36789eec…'\n    at /tmp/proxy-sign-challenge-mutations-cz5RkX/src/challenge/proxy-game.test.ts:31:37\n    at process.processTicksAndRejections (node:internal/process/task_queues:103:5)\n    at async file:///home/claude/crypto-lab-proxy-sign/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:20"
       ],
       "otherFailures": [
         "shared browser/Python fixtures cases.json: games from fixed bytes, the view, each program’s answer and Victor’s verdict"
@@ -137,8 +137,8 @@
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-F886jBdZ.js index-DJaQLtzk.js runtime-WeTWKfhE.js student-challenge-Bly5xNMe.js",
-        "sha256": "4067c0e44e05ec07e4b04d6aa8d44c7e36ea39b647de9c32dca0c236f670d6eb"
+        "file": "challenge-kit-F886jBdZ.js index-Ce7mKuj_.js runtime-WeTWKfhE.js student-challenge-BzjY_wg0.js",
+        "sha256": "81c7df2a1e214ae7038aa3a68e93318e766c896101770438598616ed81d6c319"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -150,14 +150,14 @@
       "name": "Bob signs without limit",
       "owner": "The proxy-signature Challenge fails closed: bad arguments, non-hex secrets, long messages, wrong-scheme helpers, Bob’s limit, helper limit, malformed answers, sticky failure",
       "failureMessages": [
-        "Error: promise resolved \"{ …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-proxy-sign/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-proxy-sign/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-proxy-sign/node_modules/chai/index.js:1696:22)\n    at /tmp/proxy-sign-challenge-mutations-xcdGof/src/challenge/proxy-game.test.ts:66:67\n    at process.processTicksAndRejections (node:internal/p"
+        "Error: promise resolved \"{ …(2) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-proxy-sign/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-proxy-sign/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-proxy-sign/node_modules/chai/index.js:1696:22)\n    at /tmp/proxy-sign-challenge-mutations-cz5RkX/src/challenge/proxy-game.test.ts:66:67\n    at process.processTicksAndRejections (node:internal/p"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-F886jBdZ.js index-COE7OtFC.js runtime-WeTWKfhE.js student-challenge-DcDhA-5Q.js",
-        "sha256": "01c186e04bc4f7288fa7915e0066b705d1df8f1749ea6cf309fcd55a28312ea5"
+        "file": "challenge-kit-F886jBdZ.js index-C9qUPwPx.js runtime-WeTWKfhE.js student-challenge-DDmwiXJ4.js",
+        "sha256": "38fbacc3db6c378fe4d7087d0568d92c74cd6c7d870c6fbc488419c2784c1de7"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -169,14 +169,14 @@
       "name": "helper calls without limit",
       "owner": "The proxy-signature Challenge fails closed: bad arguments, non-hex secrets, long messages, wrong-scheme helpers, Bob’s limit, helper limit, malformed answers, sticky failure",
       "failureMessages": [
-        "Error: promise resolved \"'63dffa1465b81f091c43b453be281be77d727…'\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-proxy-sign/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-proxy-sign/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-proxy-sign/node_modules/chai/index.js:1696:22)\n    at /tmp/proxy-sign-challenge-mutations-xcdGof/src/challenge/proxy-game.test.ts:69:53\n    at process.processTic"
+        "Error: promise resolved \"'63dffa1465b81f091c43b453be281be77d727…'\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-proxy-sign/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-proxy-sign/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-proxy-sign/node_modules/chai/index.js:1696:22)\n    at /tmp/proxy-sign-challenge-mutations-cz5RkX/src/challenge/proxy-game.test.ts:69:53\n    at process.processTic"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-F886jBdZ.js index-BvI4ytG6.js runtime-WeTWKfhE.js student-challenge-Cl010QvM.js",
-        "sha256": "2202ea53a90eec065ce5db78df2030ae645a378efa09cf1cbfaabccaaf420b1b"
+        "file": "challenge-kit-F886jBdZ.js index-Ci_hZVOJ.js runtime-WeTWKfhE.js student-challenge-D4iVyesc.js",
+        "sha256": "a56012186f88df0dacf01a12294d6a1c2ae7b27e2bdb1f09d9ba237119613dcc"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -188,14 +188,14 @@
       "name": "forgotten sticky failure",
       "owner": "The proxy-signature Challenge fails closed: bad arguments, non-hex secrets, long messages, wrong-scheme helpers, Bob’s limit, helper limit, malformed answers, sticky failure",
       "failureMessages": [
-        "Error: promise resolved \"{ scheme: 'muo', …(16) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-proxy-sign/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-proxy-sign/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-proxy-sign/node_modules/chai/index.js:1696:22)\n    at /tmp/proxy-sign-challenge-mutations-xcdGof/src/challenge/proxy-game.test.ts:56:39\n    at process.processTicksAndRejections "
+        "Error: promise resolved \"{ scheme: 'muo', …(16) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-proxy-sign/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-proxy-sign/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-proxy-sign/node_modules/chai/index.js:1696:22)\n    at /tmp/proxy-sign-challenge-mutations-cz5RkX/src/challenge/proxy-game.test.ts:56:39\n    at process.processTicksAndRejections "
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-F886jBdZ.js index-BjNTFD9k.js runtime-WeTWKfhE.js student-challenge-D6AlH1u5.js",
-        "sha256": "fc6b069a8329f65543345764d60d764d43a2d3f6b0d03d5e0b8c5e112948330e"
+        "file": "challenge-kit-F886jBdZ.js index-Y6TR3dFL.js runtime-WeTWKfhE.js student-challenge-XyMqxyDH.js",
+        "sha256": "cc22310042239f4c14c725069479dc2f5c48da6ef45556c8e367cc349a504a51"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -207,14 +207,14 @@
       "name": "any answer accepted",
       "owner": "The proxy-signature Challenge fails closed: bad arguments, non-hex secrets, long messages, wrong-scheme helpers, Bob’s limit, helper limit, malformed answers, sticky failure",
       "failureMessages": [
-        "Error: promise resolved \"{ won: false, title: 'Rejected', …(3) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-proxy-sign/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-proxy-sign/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-proxy-sign/node_modules/chai/index.js:1696:22)\n    at /tmp/proxy-sign-challenge-mutations-xcdGof/src/challenge/proxy-game.test.ts:72:43\n    at process.processTick"
+        "Error: promise resolved \"{ won: false, title: 'Rejected', …(3) }\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-proxy-sign/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-proxy-sign/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-proxy-sign/node_modules/chai/index.js:1696:22)\n    at /tmp/proxy-sign-challenge-mutations-cz5RkX/src/challenge/proxy-game.test.ts:72:43\n    at process.processTick"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-F886jBdZ.js index-VPYHhwGa.js runtime-WeTWKfhE.js student-challenge-Cznj63Gb.js",
-        "sha256": "ac73c6d9d8b141f0821a0622f6f20afd1fd11e6cd77809473770a306b9f38e53"
+        "file": "challenge-kit-F886jBdZ.js index-DWqy6oq4.js runtime-WeTWKfhE.js student-challenge-4m9SQJpn.js",
+        "sha256": "a7977c87e2440c1370f83d8060ea02169b0d51b6d36ad808b2658935230dd328"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -226,14 +226,14 @@
       "name": "non-hex secrets accepted",
       "owner": "The proxy-signature Challenge fails closed: bad arguments, non-hex secrets, long messages, wrong-scheme helpers, Bob’s limit, helper limit, malformed answers, sticky failure",
       "failureMessages": [
-        "Error: expected [Function] to throw error including 'Numbers travel as lowercase hexadecim…' but got 'Cannot convert 0xzz to a BigInt'\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-proxy-sign/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-proxy-sign/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-proxy-sign/node_modules/chai/index.js:1696:22)\n    at /tmp/proxy-sign-challenge-mutations-xcdGof/src/challenge/pro"
+        "Error: expected [Function] to throw error including 'Numbers travel as lowercase hexadecim…' but got 'Cannot convert 0xzz to a BigInt'\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-proxy-sign/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-proxy-sign/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-proxy-sign/node_modules/chai/index.js:1696:22)\n    at /tmp/proxy-sign-challenge-mutations-cz5RkX/src/challenge/pro"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-F886jBdZ.js index-B90jUGqe.js runtime-WeTWKfhE.js student-challenge-DS8tXNFd.js",
-        "sha256": "75df83bf429b2bcf922a27f92fee6a7400e8313ae3372d8ab7f55ad72189583e"
+        "file": "challenge-kit-F886jBdZ.js index-DSNi5Lzf.js runtime-WeTWKfhE.js student-challenge-Bwje_6w5.js",
+        "sha256": "d375266f9c9f1f9aa9d5ff30c71f98d1f1feb3906fa29085bcc6d5e89ed37b44"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -245,14 +245,14 @@
       "name": "wrong-scheme helper allowed",
       "owner": "The proxy-signature Challenge fails closed: bad arguments, non-hex secrets, long messages, wrong-scheme helpers, Bob’s limit, helper limit, malformed answers, sticky failure",
       "failureMessages": [
-        "Error: promise resolved \"'63dffa1465b81f091c43b453be281be77d727…'\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-proxy-sign/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-proxy-sign/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-proxy-sign/node_modules/chai/index.js:1696:22)\n    at /tmp/proxy-sign-challenge-mutations-xcdGof/src/challenge/proxy-game.test.ts:62:95\n    at process.processTic"
+        "Error: promise resolved \"'63dffa1465b81f091c43b453be281be77d727…'\" instead of rejecting\n    at _Assertion.__VITEST_REJECTS__ (file:///home/claude/crypto-lab-proxy-sign/node_modules/vitest/dist/chunks/index.D5jWOaqm.js:2181:33)\n    at _Assertion.propertyGetter (file:///home/claude/crypto-lab-proxy-sign/node_modules/chai/index.js:1607:27)\n    at Reflect.get (<anonymous>)\n    at Object.proxyGetter [as get] (file:///home/claude/crypto-lab-proxy-sign/node_modules/chai/index.js:1696:22)\n    at /tmp/proxy-sign-challenge-mutations-cz5RkX/src/challenge/proxy-game.test.ts:62:95\n    at process.processTic"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-F886jBdZ.js index-M-kQ-Ds4.js runtime-WeTWKfhE.js student-challenge-BpM1p8b8.js",
-        "sha256": "29252678c7c92022b7d38ca1728fe5e803afeccacd6962d2c2f3bc8e3bd38b0d"
+        "file": "challenge-kit-F886jBdZ.js index-BxtptSM8.js runtime-WeTWKfhE.js student-challenge-BUu_heFe.js",
+        "sha256": "dd5e7e5f6fc081fee100b7bc83bdc86d9ba350979413d69947380a9b3d555b1c"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -264,14 +264,14 @@
       "name": "secrets not from crypto randomness",
       "owner": "The proxy-signature Challenge draws exactly 320 random bytes per game, five 64-byte blocks, and refuses a bad random source",
       "failureMessages": [
-        "AssertionError: expected 321 to be 320 // Object.is equality\n    at Object.randomBytes (/tmp/proxy-sign-challenge-mutations-xcdGof/src/challenge/proxy-game.test.ts:86:77)\n    at createProxyGame (/tmp/proxy-sign-challenge-mutations-xcdGof/src/challenge/proxy-game.ts:97:26)\n    at /tmp/proxy-sign-challenge-mutations-xcdGof/src/challenge/proxy-game.test.ts:86:11\n    at file:///home/claude/crypto-lab-proxy-sign/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/crypto-lab-proxy-sign/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/c"
+        "AssertionError: expected 321 to be 320 // Object.is equality\n    at Object.randomBytes (/tmp/proxy-sign-challenge-mutations-cz5RkX/src/challenge/proxy-game.test.ts:86:77)\n    at createProxyGame (/tmp/proxy-sign-challenge-mutations-cz5RkX/src/challenge/proxy-game.ts:97:26)\n    at /tmp/proxy-sign-challenge-mutations-cz5RkX/src/challenge/proxy-game.test.ts:86:11\n    at file:///home/claude/crypto-lab-proxy-sign/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:1695:35\n    at file:///home/claude/crypto-lab-proxy-sign/node_modules/vitest/dist/chunks/run.zBhXlcZQ.js:2864:26\n    at file:///home/claude/c"
       ],
       "otherFailures": [],
       "typecheckPassed": true,
       "buildPassed": true,
       "productionBundle": {
-        "file": "challenge-kit-F886jBdZ.js index-DtvB3kYa.js runtime-WeTWKfhE.js student-challenge-DkZ950ef.js",
-        "sha256": "d5e7dbe6d1d443a159a6a368b4b0f4bfb8858057ad23374c62fffdc72907ade2"
+        "file": "challenge-kit-F886jBdZ.js index-DlgeqzAd.js runtime-WeTWKfhE.js student-challenge-BROLm-sI.js",
+        "sha256": "e9a209f85a5f998d522e8cf575df33b62a2d050a0244788f8a2b95ca36b06087"
       },
       "productionBundleChanged": true,
       "mutatedSha256": {
@@ -282,8 +282,8 @@
   ],
   "restoredPassed": 7,
   "restoredBundle": {
-    "file": "challenge-kit-F886jBdZ.js index-BXOd9Boc.js runtime-WeTWKfhE.js student-challenge-DEmf7EAC.js",
-    "sha256": "81f604e0fa5cc64a73928be282cb24303757cecb846b3c3934b6e8f4e73367ab"
+    "file": "challenge-kit-F886jBdZ.js index-BShBedE4.js runtime-WeTWKfhE.js student-challenge-U2JSlQqm.js",
+    "sha256": "efaab2e28e53386ff4ea4c464ea78f1cbf399a8d2dccc9b119597a48ef3c1787"
   },
   "restored": true,
   "allKilled": true

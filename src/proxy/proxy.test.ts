@@ -97,6 +97,21 @@ describe('the flaw, and the certificate scheme beside it', () => {
 });
 
 describe('delegation by certificate (BPW Construction 4.1)', () => {
+  // Review P1 (2027-01-01): historical verification and current authorisation are separate questions.
+  it('review P1: the expired case is the same signature valid as of the day Bob signed and refused as of Victor’s later date', () => {
+    const r = certRun('expired', 'bpw', seededBytes(21));
+    expect([r.signedOn, r.today]).toEqual([20270115, 20270204]);
+    expect(r.atSigning!.ok).toBe(true);
+    expect(r.verdict!.ok).toBe(false);
+    expect(r.verdict!.checks.filter((c) => !c.ok).map((c) => c.key)).toEqual(['in-validity']);
+    const h = certRun('honest', 'bpw', seededBytes(22));
+    expect(h.today).toBe(h.signedOn);
+    expect([h.verdict!.ok, h.atSigning!.ok]).toEqual([true, true]);
+    // A registered but uncertified key fails whatever the date: registration is not authorisation.
+    const o = certRun('old-key', 'bpw', seededBytes(23));
+    expect([o.verdict!.ok, o.atSigning!.ok]).toEqual([false, false]);
+  });
+
   it('KAT: the tagged payloads 00||j||pk||ω, 01||pk_i||M, 11||M and the certificate and proxy signature with fixed nonces', () => {
     const v = kat.cert;
     const xi = big(v.xi), xj = big(v.xj), yi = gExp(xi), yj = gExp(xj);

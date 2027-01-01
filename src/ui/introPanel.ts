@@ -22,7 +22,7 @@ export function renderIntroPanel(root: HTMLElement): void {
       h('li', {}, 'Exhibit 06: the properties side by side, each cell measured by running the schemes.'),
       h('li', {}, 'Exhibit 07: a different kind of delegation — letting someone edit chosen parts of a message Alice already signed (sanitizable signatures).'),
     ),
-    note('info', 'Everything runs in your browser with real arithmetic: a 2048-bit prime-order group from RFC 5114, SHA-256, and Schnorr signatures. Every verdict comes from running the verifier. Not production software — a teaching demo.'),
+    Object.assign(note('info', 'Everything runs in your browser with real arithmetic: a 2048-bit prime-order group from RFC 5114, SHA-256, and Schnorr signatures. Every verdict comes from running the verifier. Not production software — a teaching demo. The group is one RFC 8247 says SHOULD NOT be used (IKEv2 group 24), and the Schnorr encoding is this lab’s; exhibit 02 says why.'), { id: 'in-production' }),
     note('caveat', 'Not built here: threshold proxy signatures (a group of proxies that must cooperate), proxy blind and proxy ring signatures, and pairing-based schemes. Redactable signatures are described in exhibit 07 but not computed.'),
   );
 }

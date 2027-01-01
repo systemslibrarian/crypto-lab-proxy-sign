@@ -199,4 +199,64 @@ test.describe('displayed claims', () => {
     await page.locator('#sa-run').click();
     await expect(page.locator('#sa-out .verdict[data-verdict="changed-rejected"]')).toContainText('REJECTED');
   });
+
+  // ── Review 2027-01-01 ──────────────────────────────────────────────────────
+  test('review P1: registered, authorised, expired and revoked are told apart; the expired signature, re-verified here, passes as of its signing day and fails as of Victor’s', async ({ page }) => {
+    await boot(page, 'dark');
+    await openTab(page, /By certificate/);
+    const life = page.locator('#ce-lifecycle');
+    await expect(life).toBeVisible();
+    for (const t of ['Registered key', 'Currently authorised key', 'Expiration', 'Revocation — out of scope', 'What a valid signature shows']) await expect(life.locator('dt', { hasText: t })).toHaveCount(1);
+    await expect(life).toContainText('None is built here: this verifier accepts a certificate until its window ends.');
+    await expect(life).toContainText('Not that the key was never stolen or shared');
+    await expect(page.locator('#ce-out .verdict[data-verdict="valid"]')).toContainText('made with the key Alice certified for Bob');
+    await expect(page.locator('#ce-historical')).toHaveCount(0);
+    await page.locator('#ce-case').selectOption('expired');
+    type D = { aliceY: string; message: string; today: number; signedOn: number; atSigning: { ok: boolean } | null; valid: boolean; proxySignature: { j: string; warrant: { prefix: string; notBefore: number; notAfter: number }; pk: string; certR: string; certS: string; R: string; s: string } };
+    await expect.poll(async () => (await raw<D>(page, 'ce-raw')).today).toBe(20270204);
+    const d = await raw<D>(page, 'ce-raw');
+    const ps = d.proxySignature;
+    // Both signatures re-verified with this file's Schnorr; the window checked here on both dates.
+    const certBody = Buffer.concat([Buffer.from([0]), lp(Buffer.from(ps.j)), lp(bytesOf(big(ps.pk), 256)), lp(warrant(ps.warrant))]);
+    const proxyBody = Buffer.concat([Buffer.from([1]), lp(bytesOf(big(d.aliceY), 256)), lp(Buffer.from(d.message))]);
+    expect(schnorrOk(big(d.aliceY), certBody, big(ps.certR), big(ps.certS))).toBe(true);
+    expect(schnorrOk(big(ps.pk), proxyBody, big(ps.R), big(ps.s))).toBe(true);
+    const inWindow = (day: number): boolean => ps.warrant.notBefore <= day && day <= ps.warrant.notAfter;
+    expect(d.signedOn).toBe(20270115);
+    expect(inWindow(d.signedOn)).toBe(true);
+    expect(inWindow(d.today)).toBe(false);
+    expect(d.atSigning!.ok).toBe(true);
+    expect(d.valid).toBe(false);
+    const hist = page.locator('#ce-historical');
+    await expect(hist).toHaveAttribute('data-at-signing', 'valid');
+    await expect(hist).toHaveAttribute('data-now', 'rejected');
+    await expect(hist).toContainText('are separate policy questions');
+    await expect(hist).toContainText('only with a trusted timestamp');
+  });
+
+  test('review P2: the group and the key-prefixed Schnorr encoding are labelled lab adaptations, with the RFC 8247 warning beside the group and in the production note', async ({ page }) => {
+    await boot(page, 'dark');
+    await expect(page.locator('#in-production')).toContainText('Not production software');
+    await expect(page.locator('#in-production')).toContainText('RFC 8247 says SHOULD NOT be used (IKEv2 group 24)');
+    await openTab(page, /Plain Schnorr/);
+    const a = page.locator('#sc-adaptations');
+    await expect(a).toBeVisible();
+    await expect(a).toContainText('Lab adaptations, not the source papers verbatim.');
+    await expect(a).toContainText('RFC 8247 section 2.4 says group 24 SHOULD NOT be used');
+    await expect(a).toContainText('key-prefixed Schnorr');
+    await expect(a).toContainText('BPW’s Schnorr hashes only the message and R');
+  });
+
+  test('review P3: signing new messages and editing a signed document are compared, with accountability as its own row; the mutable-block policy stays visible', async ({ page }) => {
+    await boot(page, 'dark');
+    await openTab(page, /Sanitizable/);
+    const t = page.locator('#sa-compare');
+    await expect(t).toBeVisible();
+    await expect(t.locator('tr[data-row="delegated"]')).toContainText('Signing new messages, inside a message space ω');
+    await expect(t.locator('tr[data-row="delegated"]')).toContainText('Specified edits to blocks of one document already signed');
+    await expect(t.locator('tr[data-row="fixed"]')).toContainText('verified exactly as signed');
+    await expect(t.locator('tr[data-row="accountability"] th')).toHaveText('Accountability');
+    await expect(t.locator('tr[data-row="accountability"]')).toContainText('a judge shown both openings decides');
+    await expect(page.locator('#sa-original li').first()).toContainText(/\((mutable|fixed) —/);
+  });
 });
