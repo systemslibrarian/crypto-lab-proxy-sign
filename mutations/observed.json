@@ -1,5 +1,5 @@
 {
-  "ranAt": "2027-01-01T04:26:43.291Z",
+  "ranAt": "2027-01-01T11:22:52.639Z",
   "baselineBundle": "30ac67d6e5755c162a79b4988fb5bd3b",
   "restoredBundleMatches": true,
   "killed": 21,
@@ -135,7 +135,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:115:3 › displayed claims › the warrant patch: Alice’s LKK forgery in Bob’s name re-verified outside the page under yB · rA · yA^h (5.6s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:115:3 › displayed claims › the warrant patch: Alice’s LKK forgery in Bob’s name re-verified outside the page under yB · rA · yA^h (5.7s)"
     },
     {
       "id": "M13",
@@ -146,7 +146,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:66:3 › displayed claims › partial delegation: g^σ = y·K^K and the proxy signature re-verified outside the page under y′, not under y (5.5s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:66:3 › displayed claims › partial delegation: g^σ = y·K^K and the proxy signature re-verified outside the page under y′, not under y (5.6s)"
     },
     {
       "id": "M14",
@@ -157,7 +157,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:83:3 › displayed claims › the negative claim: a signature the original signer made verifies as a proxy signature — VALID — AND UNATTRIBUTABLE (5.7s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:83:3 › displayed claims › the negative claim: a signature the original signer made verifies as a proxy signature — VALID — AND UNATTRIBUTABLE (5.9s)"
     },
     {
       "id": "M15",
@@ -168,7 +168,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:83:3 › displayed claims › the negative claim: a signature the original signer made verifies as a proxy signature — VALID — AND UNATTRIBUTABLE (5.7s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:83:3 › displayed claims › the negative claim: a signature the original signer made verifies as a proxy signature — VALID — AND UNATTRIBUTABLE (6.0s)"
     },
     {
       "id": "M16",
@@ -179,7 +179,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:178:3 › displayed claims › sanitizable: the changed block opens the same chameleon hash outside the page, the doctor’s s is unchanged, a fixed block is immutable, and the KR trapdoor re-derived (5.5s)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:178:3 › displayed claims › sanitizable: the changed block opens the same chameleon hash outside the page, the doctor’s s is unchanged, a fixed block is immutable, and the KR trapdoor re-derived (5.6s)"
     },
     {
       "id": "M17",
@@ -212,7 +212,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:178:3 › displayed claims › sanitizable: the changed block opens the same chameleon hash outside the page, the doctor’s s is unchanged, a fixed block is immutable, and the KR trapdoor re-derived (573ms)"
+      "evidence": "✘  1 [claims] › e2e/claims.spec.ts:178:3 › displayed claims › sanitizable: the changed block opens the same chameleon hash outside the page, the doctor’s s is unchanged, a fixed block is immutable, and the KR trapdoor re-derived (733ms)"
     },
     {
       "id": "M20",
@@ -234,7 +234,7 @@
       "bundleHashChanged": true,
       "ownerFailedMutated": true,
       "result": "KILLED",
-      "evidence": "✘  1 [a11y] › e2e/a11y.spec.ts:24:3 › no WCAG A/AA violations in dark theme (1.4s)"
+      "evidence": "✘  1 [a11y] › e2e/a11y.spec.ts:24:3 › no WCAG A/AA violations in dark theme (1.8s)"
     }
   ]
 }
