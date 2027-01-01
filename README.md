@@ -1,88 +1,177 @@
-# Secure Aggregation
+# Proxy Sign
 
-**Pairwise masks · dropout recovery · double masking · thresholds**
+**Proxy signatures · MUO partial delegation · delegation by certificate**
 
-Browser-based secure aggregation — pairwise masks, Shamir dropout recovery and double masking side by side, with real ECDH P-256 key agreement, a server that calls a slow user dropped or splits the survivors to unmask one input, and two honest rounds that pass every check and still give away one user's data
+Browser-based proxy signatures — Mambo–Usuda–Okamoto partial delegation, the Lee–Kim–Kim warrant scheme and Boldyreva–Palacio–Warinschi certificates side by side, with real Schnorr signatures in a 2048-bit group, sanitizable signatures on chameleon hashes, and the original signer forging “proxy” signatures that only the certificate scheme stops
 
 ## What It Is
 
-Federated learning trains a shared model on data that never leaves people's phones: each phone sends only an update. But an update can still say a lot about what was typed or spoken. Secure aggregation, as designed by Bonawitz et al. (2017), lets the server learn the sum of many users' updates and nothing else about any one of them — even when some users drop out halfway.
+A proxy signature lets Alice (the original signer) delegate signing to Bob (the proxy), so that a
+verifier, Victor, can check that a message carries Alice's authority — and, in a good scheme, that
+Bob is the one who used it. Delegating is easy to get wrong. In **partial delegation** (Mambo, Usuda
+and Okamoto, ACM CCS 1996) Alice computes the proxy key σ = x + k·enc(K) herself, so she can also
+produce "proxy" signatures, and a valid one cannot say who made it. A secure scheme needs the proxy's
+own secret key in every proxy signature: **delegation by certificate** as Boldyreva, Palacio and
+Warinschi pin it down (Construction 4.1), where Alice only certifies Bob's own public key and Bob
+signs with his own secret.
 
-Every two users agree on a mask by Diffie–Hellman key agreement; one adds it, the other subtracts it, so the masks vanish from the sum (the idea of Chaum's dining cryptographers). Each user Shamir-shares its masking key, so the survivors can rebuild the masks of users who drop. A second, self mask — double masking — stops a server that calls a slow user dropped from reading its message.
+This lab runs both, with Alice, Bob and Victor as separate modules, over real **Schnorr signatures in
+the 256-bit prime-order subgroup of the 2048-bit RFC 5114 §2.3 group**, with SHA-256. It also runs
+the Lee–Kim–Kim scheme, which mixes Bob's secret into the proxy key, and the Wang–Bao–Zhou–Deng
+forgery that still lets Alice sign in Bob's name; BPW's naive certificate scheme and its attack; and,
+as a second kind of delegation, **sanitizable signatures** (Ateniese, Chou, de Medeiros and Tsudik,
+ESORICS 2005) built on the key-exposure-free AdM chameleon hash.
 
-This lab runs that protocol in the page. Key agreement is real ECDH P-256 on WebCrypto, every secret is really Shamir-shared over GF(2^521 − 1) and reconstructed, and masks come from a SHA-256 counter-mode generator in Z_{2^32}. What is simulated: the phones, the network and the server. **Not production software — a teaching demo.**
+Security model: the adversary is the original signer acting against her proxy (or a thief with one of
+the proxy's retired keys); the verifier, the directory of public keys, the group and the hash are
+trusted. What is real: every key, signature, hash and verification. What is modelled: the parties run
+in one page, the "secure channel" is a function call, and the directory is a map. **Not production
+software — a teaching demo.**
 
 ## Exhibits
 
-1. **Masks that cancel** — five phones' emoji counts; every pair derives one seed from both sides; five messages that each look random sum to the exact totals. Edit the counts.
-2. **A user drops out** — pick who drops after masking; the naive sum is garbage; the survivors' shares rebuild the dropped keys and the exact total; below the threshold the round is refused.
-3. **A message that arrives late** — the server says a user dropped, collects its key, then receives its message: with pairwise masks only, the input is read; with double masking, every survivor refuses the second share.
-4. **Splitting the survivors** — the server tells some users the target dropped and the rest that it survived; choose the threshold and the colluders, and run the attack in every combination.
-5. **The sum is what leaks** — the negative claim: two honest rounds, every check passes, and their difference is one user's counts.
-6. **Challenge** — `def forge(oracle) -> dict:` in Python: play the server and learn user 0's input.
+1. **Why delegate** — plain language: three parties, what each holds, what the lab will show.
+2. **Plain Schnorr** — key generation, signing and verification, both sides of g^s = R·Y^e computed;
+   change the checked message and watch it fail. (Nonce attacks: see Schnorr Forge.)
+3. **Partial delegation (MUO 1996)** — Alice derives (σ, K), Bob checks congruence (1) g^σ = y·K^K,
+   signs with σ, and Victor verifies under y′ = y·K^K — and not under y alone.
+4. **The flaw** — Alice recomputes σ and signs: **VALID — AND UNATTRIBUTABLE** (the negative-claim
+   fixture). Then the LKK patch — a signed warrant and Bob's own key — broken by the WBZD 2003
+   forgery (**VALID — AND FRAMED**), and the same attempt under certificates, rejected.
+5. **Delegation by certificate (BPW)** — the certificate 00‖j‖pk_j‖ω, the proxy signature on
+   01‖pk_A‖M with Bob's own key; edge cases (expired warrant, message outside ω, s ≥ q, a thief with
+   Bob's old registered key), Alice's attempts, and the naive scheme (marked broken) where Bob's
+   ordinary signature becomes a proxy signature.
+6. **Properties** — four schemes × five properties, every cell measured by running the scheme.
+7. **Sanitizable signatures** — the signer marks mutable blocks; the sanitizer changes one with its
+   chameleon-hash trapdoor and the signature still verifies; a fixed block cannot change; a judge
+   names the sanitizer; and the Krawczyk–Rabin hash is shown handing the signer the sanitizer's key.
+8. **Challenge** — `def forge(oracle) -> dict:` in Python: play Alice and sign in Bob's name.
 
 ## When to Use It
 
-- To see why pairwise masks cancel, and why they need key agreement.
-- To see how secret sharing lets a protocol survive dropouts — and what that recovery costs.
-- To see what double masking and the threshold each protect against.
-- **Do NOT** read secure aggregation as protecting what the sums reveal: exhibit 05.
+- To see why a proxy signature must involve the proxy's own secret key.
+- To see why "add a warrant" and "mix in the proxy's key" are not enough on their own.
+- To see what domain separation and binding the original signer's key buy in BPW's scheme.
+- To see what a sanitizable signature lets an editor change, and what a verifier can still tell.
+- **Do NOT** use partial delegation (MUO) where you need to know who signed: exhibit 04.
+- **Do NOT** use the RFC 5114 group in new designs: RFC 8247 says it SHOULD NOT be used in IKEv2.
 
 ## Live Demo
 
-https://systemslibrarian.github.io/crypto-lab-secure-aggregation/
+https://systemslibrarian.github.io/crypto-lab-proxy-sign/ — delegate, verify, sign as the original
+signer, break the naive certificate scheme, edit a sanitizable document, and write your own attack.
 
 ## What Can Go Wrong
 
-With pairwise masks only, a server that falsely reports a dropout reads the "dropped" user's late message. With a threshold low enough for two groups of honest users plus colluders to each reach it, a server that tells different users different stories rebuilds both of a user's secrets. And whatever the protocol, a server that chooses its cohorts can learn a single user's input from two sums.
+Delegating signing power is easy to get wrong. In partial delegation the original signer computes the
+proxy key, so a "proxy" signature cannot show who made it. A secure scheme needs the proxy's own
+secret key in every proxy signature — and even then, untagged signatures let an ordinary signature
+pass as a proxy signature, and a certificate that does not bind one key lets a retired key sign.
 
 ## Real-World Usage
 
-- Bonawitz et al.'s protocol was designed for federated learning on mobile devices; later work (Bell et al., 2020) cut its cost from linear to logarithmic in the number of users.
-- Deployed federated learning pairs secure aggregation with differential-privacy noise, as in Kairouz, Liu and Steinke (2021), precisely because the sum itself can leak.
+Only what the cited sources state:
+
+- Mambo, Usuda and Okamoto (1996) motivate proxy signatures with an employee whose secretary answers
+  signed mail during a trip, and a software company whose programmers sign its programs.
+- Boldyreva, Palacio and Warinschi (introduction and section 4 of the ePrint version) list
+  applications discussed in the literature — distributed systems, grid computing, mobile agents,
+  distributed shared object systems, global distribution networks and mobile communications — and
+  call delegation by certificate convenient for implementation because of its simplicity and generality.
+- Ateniese, Chou, de Medeiros and Tsudik (2005) motivate sanitizable signatures with medical records
+  (HIPAA), multicast and database applications, and secure routing.
 
 ## How to Run Locally
 
 ```bash
 npm ci
-npm run dev          # http://localhost:5173/crypto-lab-secure-aggregation/
+npm run dev          # http://localhost:5173/crypto-lab-proxy-sign/
 npm test             # unit tests (Vitest)
 npm run test:e2e:all # accessibility gate + claims suite (Playwright, builds first)
-npm run test:python  # native Python kit and shared fixtures
+npm run test:python  # derived KATs reproduce + native Python kit
 npm run test:mutations
 npm run test:student-mutations
 ```
 
 ## Build & Verify
 
-- **Unit tests (Vitest): 23 tests in 5 files** — SHA-256 against node:crypto; the PRG block by block and the opposite masks of a pair; Shamir reconstruction at every threshold from 2 to 7; ECDH P-256 agreeing on both sides, with node:crypto, and from a key rebuilt out of its shares; masks that cancel; dropouts recovered and refused below the threshold; the late message with single and double masking; the split attack at every threshold and number of colluders; the negative claim; the Challenge game, its fail-closed paths and its shared fixtures; the reading list.
-- **Native Python kit: 14 tests** — the same game, the PRG against the page's vectors, eight of the page's real rounds replayed through the kit's programs, the worked program and control, an oracle that offers `run` and nothing else in a separate process, caught misuse, answers sent as on the page, async programs, the 4-second limit and the `run_game.py` command. Passes on Python 3.14.
-- **Claims suite (Playwright): 20 tests** — five displayed-claim tests that re-derive the page from the evidence each exhibit publishes (every mask re-expanded with a PRG written in the test and every masked input re-added mod 2^32, every public key checked on P-256, the dropout totals, the late user's rebuilt key checked against its advertised public key and its masks recomputed with node:crypto ECDH, the split grid against the share-counting rule, and the negative-claim fixture), the reading section, and the Challenge's identity, exact runs, fail-closed paths, lifecycle, sharing and accessibility states.
-- **Maintenance controls: 12 tests** on the workflow, pinning and provenance, run before every build.
-- **Mutation ledgers: 27 of 27 killed** — 15 in `scripts/mutate.mjs` (masks that do not cancel, a stuck PRG counter, a skipped pair, wrong Lagrange signs, a round below the threshold, both kinds of share revealed, no self mask, dropped masks removed with the wrong sign, a truncated ECDH secret, colluders giving one kind, a second round that includes the target, a wrong total shown, both §4.1d bites and an accessibility bite) and 12 in `mutations/check-student-challenge.mjs` (inverted scorer, an extra round, the self mask off, the cohort never fixed, late messages withheld, self masks shown for dropouts, too many and duplicate dropouts, sticky failure, any answer, an answer before a round, the random source). Evidence in `mutations/observed.json` and `docs/evidence/student-challenge-mutations.json`.
-- **Accessibility gate: 4 full-drive tests** — axe-core WCAG 2.1 A/AA, arithmetic and non-text contrast, reflow at 380px, scroll-region and focus oracles over every driven state in dark and light.
+- **Unit tests (Vitest): 46 tests in 7 files** — RFC 5114 A.3 known answers; SHA-256 against
+  node:crypto up to five blocks; hash-to-scalar, Schnorr, MUO, LKK and WBZD, BPW payloads and
+  signatures, AdM and KR chameleon hashes against vectors derived by an independent Python script;
+  acceptance checks A (100 seeded delegations), B and C; every fail-closed path by name; invariant 2;
+  the Challenge game, its fail-closed paths and its shared fixtures; randomness; the reading list.
+- **Known-answer sources:** none of the proxy or sanitizable-signature papers prints a test value
+  (recorded paper by paper in [docs/kat-sources.md](docs/kat-sources.md)); RFC 5114's Appendix A.3
+  does. Other vectors come from `scripts/derive_kats.py` (`src/kat/derived-vectors.json`).
+- **Native Python kit: 16 tests** — the RFC 5114 group, eight of the page's games rebuilt with the same
+  views, answers and verdicts, the worked program, control and starter, limits and sticky failure, an
+  oracle with six methods and nothing else in a separate process, async programs, the 4-second limit
+  and the `run_game.py` command. Passes on Python 3.13 and 3.14.
+- **Claims suite (Playwright): 22 tests** — seven displayed-claim tests that re-derive the page from the
+  JSON each exhibit publishes with BigInt and node:crypto written in the test (Schnorr, MUO, the
+  negative-claim fixture, LKK, certificates and every edge case, the property table against the
+  papers, sanitizable signatures and the KR trapdoor), the reading section, and 14 Challenge tests.
+- **Accessibility gate: 4 full-drive tests** — axe-core WCAG 2.1 A/AA plus arithmetic and non-text
+  contrast, reflow at 380px, scroll-region and focus oracles over every driven state, dark and light.
+- **Maintenance controls: 12 tests**, plus 2 publish-request and 6 runner-pin tests.
+- **Mutation ledgers: 34 of 34 killed** — 21 in `scripts/mutate.mjs` (the brief's five: σ without K,
+  no certificate check, a certificate without the proxy key, a challenge without the public key, a
+  proxy key derived from the original's secret; then the directory check, the tags, the message space,
+  the validity window, s ≥ q, the subgroup check, the WBZD term, the MUO key, both §4.1d bites, the
+  chameleon collision, the judge, fixed blocks, KR extraction, congruence (1) and an accessibility
+  bite) and 13 in `mutations/check-student-challenge.mjs`. Evidence: `mutations/observed.json`,
+  `docs/evidence/student-challenge-mutations.json`.
+
+## Exact encodings
+
+- Group element: 256 bytes big-endian. Scalar: 32 bytes big-endian. String: UTF-8. `lp(x)` = 4-byte
+  big-endian length, then x.
+- Hash to scalar: input = lp("crypto-lab-proxy-sign/v1") ‖ lp(tag) ‖ lp(field)…; value =
+  (SHA-256(0x00 ‖ input) ‖ SHA-256(0x01 ‖ input)) mod q.
+- Schnorr: e = H("schnorr", Y, R, M); s = k + e·x mod q; signature (R, s).
+- MUO: enc(K) = K mod q; σ = x + k·enc(K) mod q; y′ = y·K^enc(K) mod p.
+- LKK: h = H("lkk-warrant", ω, rA); sA = kA + xA·h; yP = yB·rA·yA^h.
+- ω = lp(prefix) ‖ u32(notBefore) ‖ u32(notAfter), dates as YYYYMMDD.
+- BPW: standard 0x03 ‖ M; certificate 0x00 ‖ lp(j) ‖ lp(pk_j) ‖ lp(ω); proxy 0x01 ‖ lp(pk_i) ‖ lp(M).
+  Naive: j ‖ pk_j ‖ ω (length-prefixed) and M, untagged.
+- AdM chameleon hash: e = H("adm-ch", m, ρ as 32 bytes); CH = ρ − (y^e·g^δ mod p) mod q; block input
+  m = lp(ID) ‖ u32(i) ‖ text. KR: CH = g^H("kr-ch", m)·y^r mod p.
+- Sanitizable payload: lp("sanitizable") ‖ lp(ID) ‖ u32(t) ‖ lp(pk_sanit) ‖ per block lp(0x01 ‖ CH) or
+  lp(0x00 ‖ u32(i) ‖ text).
 
 ## Claim-to-evidence table
 
-The full table is in [claims.md](claims.md).
+The full table — claim, execution mode, evidence, source, interpretation limit — is in
+[claims.md](claims.md).
 
 ## Negative claim
 
-> Secure aggregation hides each input inside the sum; it does not hide what the sum itself reveals. A server that aggregates two cohorts differing by one user learns that user's input from the difference, and every check of the protocol passes.
+> Every signature here verifies. In partial delegation that is the problem: a valid proxy signature cannot tell you whether the proxy or the original signer made it.
 
-Evidence fixture (exhibit 05): round 1 aggregates all eight phones and round 2 every phone but Ada's, each with double masking and threshold 5; in both, every self mask is rebuilt from at least 5 shares, no user reveals a masking-key share, and the server learns exactly the cohort's totals — **EVERY CHECK PASSED — AND THE SERVER HAS ADA'S EXACT COUNTS**.
+Evidence fixture (exhibit 04): Bob's MUO proxy signature and one Alice made by recomputing σ both
+pass every check under the same y′ — **VALID — AND UNATTRIBUTABLE** — and the claims suite re-verifies
+both outside the page. Beside it, Alice's attempt under delegation by certificate is rejected.
 
 ## Notes on the brief
 
-The brief is in [docs/brief.md](docs/brief.md). The DOI checks are in [docs/doi-verification.json](docs/doi-verification.json).
+The brief is in [docs/brief.md](docs/brief.md); decisions in [docs/decisions.md](docs/decisions.md);
+accuracy findings in [docs/accuracy-findings.md](docs/accuracy-findings.md); DOI checks in
+[docs/doi-verification.json](docs/doi-verification.json). The catalog's grouping called this
+"Signature Zoo"; the name was dropped because the lab implements one family, proxy signatures, plus
+the sanitizable extension. The published attack reproduced is EP2003-0196 (Wang, Bao, Zhou and Deng,
+section 3.1); EP2003-0200's conversion needs a Schnorr challenge without the public key and is not.
 
 ## Performance
 
-Everything runs on the main thread. A round of eight users is 8 key generations, 28 key agreements and 112 Shamir shares — a few tens of milliseconds. The split-attack grid runs 15 rounds and takes a second or two.
+Everything runs on the main thread. A 2048-bit exponentiation with a 256-bit exponent takes about a
+millisecond; the heaviest exhibit (the property table) runs a few hundred of them in well under a
+second.
 
 ## Non-goals
 
-The consistency round and signatures of the actively secure protocol, authenticated encryption of the shares, quantization of real-valued model updates, differential-privacy noise, sparse communication graphs, and real networks.
+Threshold proxy signatures (marked `[extension] point` in the certificate step), proxy blind and proxy
+ring signatures, pairing-based schemes, revocation, and redactable signatures (described, not computed).
 
 ## Further Reading
 
@@ -107,24 +196,28 @@ The research papers and specifications behind this lab: where each construction 
 
 <!-- BEGIN GENERATED RELATED DEMOS -->
 
-- [Schnorr Forge](https://systemslibrarian.github.io/crypto-lab-crypto-lab-schnorr-forge/)
-- [Blind Sign](https://systemslibrarian.github.io/crypto-lab-crypto-lab-blind-sign/)
-- [Ring Sign](https://systemslibrarian.github.io/crypto-lab-crypto-lab-ring-sign/)
-- [Signature Gate](https://systemslibrarian.github.io/crypto-lab-crypto-lab-confirmer-signatures/)
-- [FROST Threshold](https://systemslibrarian.github.io/crypto-lab-crypto-lab-frost-threshold/)
+- [Schnorr Forge](https://systemslibrarian.github.io/crypto-lab-schnorr-forge/)
+- [Blind Sign](https://systemslibrarian.github.io/crypto-lab-blind-sign/)
+- [Ring Sign](https://systemslibrarian.github.io/crypto-lab-ring-sign/)
+- [Signature Gate](https://systemslibrarian.github.io/crypto-lab-confirmer-signatures/)
+- [FROST Threshold](https://systemslibrarian.github.io/crypto-lab-frost-threshold/)
 
 <!-- END GENERATED RELATED DEMOS -->
 
 ## Challenge and Python kit
 
-The final tab uses the shared Challenge component and self-hosted Pyodide. You are the server; your Python `forge(oracle)` calls `oracle.run(dropped)` once per round the exercise allows and returns `{"x0": int}`. You win when it is user 0's input.
+The final tab uses the shared Challenge component and self-hosted Pyodide. You are Alice; your Python
+`forge(oracle)` reads `oracle.view()`, may ask for Bob's ordinary signatures with `oracle.bob_sign`,
+and returns `{"message", "signature"}`. You win when Victor accepts it as Bob's proxy signature.
 
-- **Pairwise masks only, one round:** claim user 0 dropped and unmask its late message — success 1.
-- **Double masking, one round:** the self mask stays hidden — success 0.
-- **Double masking, two rounds:** the difference of two sums — success 1.
-- **Double masking, two rounds over one cohort:** success 0.
+- **MUO partial delegation:** recompute σ — success 1.
+- **LKK:** the WBZD forged key — success 1.
+- **Naive certificate:** repackage Bob's ordinary signature — success 1.
+- **BPW certificate:** success 0.
 
-Download `secure-aggregation-python-kit.zip` from the panel for `oracle.py`, `run_game.py`, the starter, worked solutions, shared fixtures and native tests. The contract and derivations are in [docs/attack-challenge.md](docs/attack-challenge.md).
+Download `proxy-sign-python-kit.zip` from the panel for `oracle.py`, `run_game.py`, the starter,
+worked solutions, shared fixtures and native tests. The worksheet is
+[docs/attack-challenge.md](docs/attack-challenge.md).
 
 ---
 
